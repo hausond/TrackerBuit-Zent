@@ -1,0 +1,178 @@
+import { CharacterId } from './characters'
+
+export interface Achievement {
+  id: string
+  character: CharacterId | 'both'
+  level: number
+  name: string
+  condition: string
+  loreText: string
+  icon: string
+}
+
+export const ACHIEVEMENTS: Achievement[] = [
+  // Бьют
+  {
+    id: 'byut_1',
+    character: 'byut',
+    level: 1,
+    name: 'Первый контракт',
+    condition: 'character_select',
+    loreText: 'Ты подписал контракт с гильдией. Бьют смотрит скептически.',
+    icon: '📜',
+  },
+  {
+    id: 'byut_3',
+    character: 'byut',
+    level: 3,
+    name: 'Лёгкая добыча',
+    condition: 'workouts_7',
+    loreText: 'Семь вылазок. Не провалил ни одну. Бьют слегка кивает.',
+    icon: '🗡️',
+  },
+  {
+    id: 'byut_5',
+    character: 'byut',
+    level: 5,
+    name: 'Тень в переулке',
+    condition: 'streak_14',
+    loreText: 'Две недели без срывов. Разбойник должен быть последователен.',
+    icon: '🌑',
+  },
+  {
+    id: 'byut_8',
+    character: 'byut',
+    level: 8,
+    name: 'Серебряный клык',
+    condition: 'rank_adventurer',
+    loreText: 'Гильдия признала твой прогресс. Теперь ты не просто новобранец.',
+    icon: '🦷',
+  },
+  {
+    id: 'byut_10',
+    character: 'byut',
+    level: 10,
+    name: 'Яд и сталь',
+    condition: 'workouts_30',
+    loreText: 'Тридцать испытаний. Бьют впервые смотрит без иронии.',
+    icon: '⚗️',
+  },
+  {
+    id: 'byut_13',
+    character: 'byut',
+    level: 13,
+    name: 'Отречение от борделя',
+    condition: 'days_60',
+    loreText: 'Два месяца. Столько же понадобилось Бьют, чтобы уйти и не вернуться.',
+    icon: '🔓',
+  },
+  {
+    id: 'byut_15',
+    character: 'byut',
+    level: 15,
+    name: 'Мастер теней',
+    condition: 'workouts_50_meals_50',
+    loreText: 'Ты доказал, что не сломаешься. Бьют называет тебя коллегой.',
+    icon: '🎭',
+  },
+  {
+    id: 'byut_18',
+    character: 'byut',
+    level: 18,
+    name: 'Гильдия признала',
+    condition: 'rank_veteran',
+    loreText: 'Мало кто доходит до сюда. Ты — один из немногих.',
+    icon: '🛡️',
+  },
+  {
+    id: 'byut_20',
+    character: 'byut',
+    level: 20,
+    name: 'Легенда Серебряного Клыка',
+    condition: 'level_20',
+    loreText: 'Твоё имя теперь в списках гильдии рядом с именем Бьют.',
+    icon: '👑',
+  },
+  // Зент
+  {
+    id: 'zent_1',
+    character: 'zent',
+    level: 1,
+    name: 'Первый трезвый день',
+    condition: 'character_select',
+    loreText: 'Зент смотрит на тебя долго. «Начало — это уже много».',
+    icon: '🍵',
+  },
+  {
+    id: 'zent_3',
+    character: 'zent',
+    level: 3,
+    name: 'Пустая чаша',
+    condition: 'workouts_7',
+    loreText: 'Семь раз ты встал и сделал. Зент кивает. Без слов.',
+    icon: '🏮',
+  },
+  {
+    id: 'zent_5',
+    character: 'zent',
+    level: 5,
+    name: 'Возвращение в зал',
+    condition: 'streak_14',
+    loreText: 'Зент вернулся в гильдию после двадцати лет. Ты — после двух недель.',
+    icon: '🚪',
+  },
+  {
+    id: 'zent_8',
+    character: 'zent',
+    level: 8,
+    name: 'Память о Лейре',
+    condition: 'rank_adventurer',
+    loreText: 'Зент редко говорит о жене. Но это достижение — для неё.',
+    icon: '🌸',
+  },
+  {
+    id: 'zent_10',
+    character: 'zent',
+    level: 10,
+    name: 'Двадцать лет назад',
+    condition: 'workouts_30',
+    loreText: 'Тридцать дней работы. Зент говорит: «Я бы хотел начать так же».',
+    icon: '⏳',
+  },
+  {
+    id: 'zent_13',
+    character: 'zent',
+    level: 13,
+    name: 'Монастырь внутри',
+    condition: 'days_60',
+    loreText: 'Дисциплина — не снаружи. Ты начал понимать.',
+    icon: '🏯',
+  },
+  {
+    id: 'zent_15',
+    character: 'zent',
+    level: 15,
+    name: 'Кулак без гнева',
+    condition: 'workouts_50_meals_50',
+    loreText: 'Монах управляет собой. Ты учишься. Зент доволен.',
+    icon: '✊',
+  },
+  {
+    id: 'zent_18',
+    character: 'zent',
+    level: 18,
+    name: 'Старый волк',
+    condition: 'rank_veteran',
+    loreText: 'Зент называет тебя так. Для него это высшая похвала.',
+    icon: '🐺',
+  },
+  {
+    id: 'zent_20',
+    character: 'zent',
+    level: 20,
+    name: 'Легенда возвращается',
+    condition: 'level_20',
+    loreText: 'Зент улыбается. Первый раз за много лет.',
+    icon: '🌅',
+  },
+]

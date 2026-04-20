@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-expo-app *)",
+      "Bash(dir \"C:\\\\Users\\\\hausond\\\\Desktop\\\\Project_fitness\")",
+      "Bash(cmd /c \"dir C:\\\\Users\\\\hausond\\\\Desktop\\\\Project_fitness\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(node scripts/generate-assets.js)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(node \"C:/Users/hausond/Desktop/Project_fitness/silver-fang/scripts/generate-assets.js\")",
+      "Bash(node -e ' *)",
+      "Bash(powershell -Command ' *)",
+      "Bash(npm install *)",
+      "Bash(dir /b \"C:\\\\Users\\\\hausond\\\\Desktop\\\\Project_fitness\\\\silver-fang\\\\src\\\\components\")"
+    ]
+  }
+}
