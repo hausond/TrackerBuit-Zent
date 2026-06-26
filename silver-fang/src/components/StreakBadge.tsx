@@ -5,14 +5,16 @@ import { Typography } from '../theme/typography'
 
 interface Props {
   streak: number
+  compact?: boolean
 }
 
-export function StreakBadge({ streak }: Props) {
+export function StreakBadge({ streak, compact = false }: Props) {
   if (streak === 0) return null
   return (
     <View style={styles.container}>
       <Text style={styles.fire}>🔥</Text>
-      <Text style={styles.text}>{streak} {getDayWord(streak)} подряд</Text>
+      <Text style={styles.number}>{streak}</Text>
+      {!compact && <Text style={styles.text}>{getDayWord(streak)} подряд</Text>}
     </View>
   )
 }
@@ -30,21 +32,26 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surfaceLight,
+    backgroundColor: Colors.streak + '1a',
     borderRadius: 20,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 4,
     alignSelf: 'flex-start',
     borderWidth: 1,
-    borderColor: Colors.streakColor,
+    borderColor: Colors.streak + '60',
+    gap: 5,
   },
   fire: {
-    fontSize: 16,
-    marginRight: 4,
+    fontSize: 13,
+  },
+  number: {
+    fontFamily: Typography.fontDisplay,
+    color: Colors.streak,
+    fontSize: 13,
   },
   text: {
-    fontFamily: Typography.fontBodyBold,
-    color: Colors.streakColor,
-    fontSize: Typography.sizeSmall,
+    fontFamily: Typography.fontBody,
+    color: Colors.textMuted,
+    fontSize: 11,
   },
 })

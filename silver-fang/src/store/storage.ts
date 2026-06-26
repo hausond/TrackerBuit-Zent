@@ -8,10 +8,13 @@ export const STORAGE_KEYS = {
   STREAK: 'streak',
   MAX_STREAK: 'maxStreak',
   LAST_ACTIVE_DATE: 'lastActiveDate',
+  LAST_OPEN_DATE: 'lastOpenDate',
   COMPLETED_DAYS: 'completedDays',
   ACHIEVEMENTS: 'achievements',
   WEEKLY_QUESTS: 'weeklyQuests',
   NOTIFICATIONS_ENABLED: 'notifEnabled',
+  LAST_MISSED_WORKOUT_NOTICE_DATE: 'lastMissedWorkoutNoticeDate',
+  LAST_MISSED_MEAL_NOTICE_DATE: 'lastMissedMealNoticeDate',
 } as const
 
 export async function storageGet<T>(key: string): Promise<T | null> {

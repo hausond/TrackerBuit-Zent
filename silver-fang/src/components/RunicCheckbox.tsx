@@ -1,5 +1,5 @@
-import React from 'react'
-import { TouchableOpacity, StyleSheet, Animated, View } from 'react-native'
+import React, { useEffect, useRef } from 'react'
+import { TouchableOpacity, StyleSheet, View, Animated } from 'react-native'
 import { Colors } from '../theme/colors'
 
 interface Props {
@@ -9,75 +9,98 @@ interface Props {
   accentColor?: string
 }
 
-export function RunicCheckbox({ checked, onPress, size = 26, accentColor }: Props) {
-  const accent = accentColor ?? Colors.gold
+export function RunicCheckbox({ checked, onPress, size = 22, accentColor }: Props) {
+  const accent = accentColor ?? Colors.success
+  const anim = useRef(new Animated.Value(checked ? 1 : 0)).current
+
+  useEffect(() => {
+    Animated.timing(anim, {
+      toValue: checked ? 1 : 0,
+      duration: 250,
+      useNativeDriver: false,
+    }).start()
+  }, [checked, anim])
+
+  const borderColor = anim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [Colors.bronze, accent],
+  })
+  const bgColor = anim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [Colors.bronze + '10', accent + '30'],
+  })
+  const innerScale = anim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+  })
+
+  const corners = [
+    { top: -2.5, left: -2.5 },
+    { top: -2.5, right: -2.5 },
+    { bottom: -2.5, left: -2.5 },
+    { bottom: -2.5, right: -2.5 },
+  ]
 
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={[styles.container, { width: size, height: size, borderColor: checked ? accent : Colors.borderBronze, backgroundColor: checked ? accent : Colors.surface }]}
-      activeOpacity={0.7}
-    >
-      {checked && (
-        <View style={styles.innerCheck}>
-          {/* Руническая отметка */}
-          <View style={[styles.checkLine1, { backgroundColor: Colors.background }]} />
-          <View style={[styles.checkLine2, { backgroundColor: Colors.background }]} />
-        </View>
-      )}
-      {!checked && (
-        <>
-          <View style={[styles.runeTopLeft, { borderColor: Colors.borderBronze }]} />
-          <View style={[styles.runeBottomRight, { borderColor: Colors.borderBronze }]} />
-        </>
-      )}
+    <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={styles.hitbox}>
+      <Animated.View
+        style={[
+          styles.diamond,
+          {
+            width: size,
+            height: size,
+            borderColor,
+            backgroundColor: bgColor,
+          },
+        ]}
+      >
+        <Animated.View
+          style={[
+            styles.inner,
+            {
+              backgroundColor: accent,
+              transform: [{ scale: innerScale }],
+            },
+          ]}
+        />
+        {!checked &&
+          corners.map((pos, idx) => (
+            <View
+              key={idx}
+              style={[
+                styles.cornerDot,
+                pos,
+                { borderColor: Colors.bronze + '80', backgroundColor: Colors.background },
+              ]}
+            />
+          ))}
+      </Animated.View>
     </TouchableOpacity>
   )
 }
 
 const styles = StyleSheet.create({
-  container: {
-    borderWidth: 2,
-    borderRadius: 4,
+  hitbox: {
+    padding: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  diamond: {
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-  },
-  innerCheck: {
-    width: '60%',
-    height: '60%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  checkLine1: {
-    position: 'absolute',
-    width: 2,
-    height: '100%',
     transform: [{ rotate: '45deg' }],
   },
-  checkLine2: {
-    position: 'absolute',
-    width: 2,
-    height: '100%',
-    transform: [{ rotate: '-45deg' }],
+  inner: {
+    width: 9,
+    height: 9,
+    borderRadius: 1,
   },
-  runeTopLeft: {
+  cornerDot: {
     position: 'absolute',
-    top: 2,
-    left: 2,
-    width: 5,
-    height: 5,
-    borderTopWidth: 1,
-    borderLeftWidth: 1,
-  },
-  runeBottomRight: {
-    position: 'absolute',
-    bottom: 2,
-    right: 2,
-    width: 5,
-    height: 5,
-    borderBottomWidth: 1,
-    borderRightWidth: 1,
+    width: 4,
+    height: 4,
+    borderWidth: 1,
   },
 })

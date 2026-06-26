@@ -1,6 +1,7 @@
 export interface DayProgress {
   date: string
   workoutCompleted: boolean
+  workoutCompletedAt?: string | null
   exercisesCompleted: string[]
   mealsCompleted: ('breakfast' | 'lunch' | 'dinner' | 'snack')[]
   xpEarned: number

@@ -1,6 +1,6 @@
 import { useProgressContext } from '../context/ProgressContext'
 
-/** Тонкая обёртка — весь стейт живёт в ProgressContext */
-export function useProgress(_characterId?: any) {
+/** Архитектура проекта держит весь прогресс в ProgressContext. */
+export function useProgress() {
   return useProgressContext()
 }

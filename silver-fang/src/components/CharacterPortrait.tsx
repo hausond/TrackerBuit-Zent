@@ -1,22 +1,43 @@
 import React, { useState } from 'react'
-import { Image, View, StyleSheet } from 'react-native'
-import Svg, { Circle, Ellipse, Path, Rect, Line, G } from 'react-native-svg'
+import { Image, View } from 'react-native'
+import Svg, {
+  Circle,
+  Ellipse,
+  Path,
+  Rect,
+  Text as SvgText,
+  Defs,
+  RadialGradient,
+  Stop,
+} from 'react-native-svg'
 import { CharacterId } from '../data/characters'
-import { Colors } from '../theme/colors'
 import { byutPhoto } from '../assets/byutPhotoAsset'
 
 interface Props {
   character: CharacterId
   size?: number
   style?: object
+  usePhoto?: boolean
+  showLabel?: boolean
 }
 
-export function CharacterPortrait({ character, size = 80, style }: Props) {
+export function CharacterPortrait({
+  character,
+  size = 80,
+  style,
+  usePhoto = true,
+  showLabel = true,
+}: Props) {
   const [imgError, setImgError] = useState(false)
 
-  if (character === 'byut' && byutPhoto && !imgError) {
+  if (character === 'byut' && usePhoto && byutPhoto && !imgError) {
     return (
-      <View style={[{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden' }, style]}>
+      <View
+        style={[
+          { width: size, height: size, borderRadius: size / 2, overflow: 'hidden' },
+          style,
+        ]}
+      >
         <Image
           source={byutPhoto}
           style={{ width: size, height: size }}
@@ -29,106 +50,159 @@ export function CharacterPortrait({ character, size = 80, style }: Props) {
 
   if (character === 'byut') {
     return (
-      <View style={[{ width: size, height: size }, style]}>
-        <ByutSVG size={size} />
+      <View style={[{ width: size, height: size * 1.35 }, style]}>
+        <ByutSVG size={size} showLabel={showLabel} />
       </View>
     )
   }
 
   return (
-    <View style={[{ width: size, height: size }, style]}>
-      <ZentSVG size={size} />
+    <View style={[{ width: size, height: size * 1.35 }, style]}>
+      <ZentSVG size={size} showLabel={showLabel} />
     </View>
   )
 }
 
-// ─── SVG-портрет Бьют (демонитка-разбойница) ───────────────────────────────
-function ByutSVG({ size }: { size: number }) {
-  const s = size
+function ByutSVG({ size, showLabel }: { size: number; showLabel: boolean }) {
+  const uid = React.useMemo(() => Math.random().toString(36).slice(2, 8), [])
+  const bg = `byutBg_${uid}`
+  const face = `byutFace_${uid}`
+  const glow = `byutGlow_${uid}`
   return (
-    <Svg width={s} height={s} viewBox="0 0 100 100">
-      {/* Фон — тёмно-красный */}
-      <Circle cx="50" cy="50" r="50" fill={Colors.surface} />
-      {/* Аура — красное свечение */}
-      <Circle cx="50" cy="50" r="48" fill="none" stroke={Colors.accentByut} strokeWidth="1" opacity="0.3" />
-
-      {/* Тело — тёмное платье */}
-      <Path d="M28 100 Q30 65 50 60 Q70 65 72 100 Z" fill="#1a0a0a" />
-      {/* Декольте платья */}
-      <Path d="M42 60 Q50 67 58 60" fill="none" stroke="#8b6914" strokeWidth="1" />
-
-      {/* Шея */}
-      <Rect x="44" y="50" width="12" height="12" fill="#8B2020" />
-
-      {/* Лицо (красная кожа) */}
-      <Ellipse cx="50" cy="38" rx="14" ry="16" fill="#C0392B" />
-
-      {/* Рожки */}
-      <Path d="M38 28 L34 18 L40 24" fill="#8B1A1A" stroke="#6B0A0A" strokeWidth="0.5" />
-      <Path d="M62 28 L66 18 L60 24" fill="#8B1A1A" stroke="#6B0A0A" strokeWidth="0.5" />
-
-      {/* Волосы (белые) */}
-      <Path d="M36 34 Q36 22 50 20 Q64 22 64 34" fill="#E8E8E8" />
-      <Path d="M36 34 Q33 42 35 50" fill="#D0D0D0" stroke="#E8E8E8" strokeWidth="0.5" />
-      <Path d="M64 34 Q67 42 65 50" fill="#D0D0D0" stroke="#E8E8E8" strokeWidth="0.5" />
-
-      {/* Глаза (красные, дерзкие) */}
-      <Ellipse cx="43" cy="37" rx="3" ry="2.5" fill="#1a0505" />
-      <Ellipse cx="57" cy="37" rx="3" ry="2.5" fill="#1a0505" />
-      <Circle cx="43" cy="37" r="1.5" fill="#e74c3c" />
-      <Circle cx="57" cy="37" r="1.5" fill="#e74c3c" />
-      {/* Блики */}
-      <Circle cx="44" cy="36" r="0.6" fill="rgba(255,255,255,0.7)" />
-      <Circle cx="58" cy="36" r="0.6" fill="rgba(255,255,255,0.7)" />
-
-      {/* Брови — дерзкие, нахмуренные */}
-      <Path d="M39 33 L47 31.5" stroke="#6B1A1A" strokeWidth="1.2" strokeLinecap="round" />
-      <Path d="M53 31.5 L61 33" stroke="#6B1A1A" strokeWidth="1.2" strokeLinecap="round" />
-
-      {/* Нос */}
-      <Path d="M48 41 Q50 44 52 41" fill="none" stroke="#9B2020" strokeWidth="0.8" />
-
-      {/* Губы — тёмная помада */}
-      <Path d="M44 46 Q50 50 56 46" fill="#4a0a0a" />
-      <Path d="M44 46 Q50 44 56 46" fill="#6B1010" />
-
-      {/* Серьга — золотая */}
-      <Circle cx="35" cy="42" r="2.5" fill="none" stroke={Colors.gold} strokeWidth="1.2" />
-      <Circle cx="35" cy="44.5" r="1" fill={Colors.gold} />
-
-      {/* Кинжал на бедре */}
-      <Rect x="68" y="72" width="2" height="14" rx="1" fill="#8b8b8b" />
-      <Rect x="65" y="70" width="8" height="3" rx="1" fill={Colors.gold} />
+    <Svg width={size} height={size * 1.35} viewBox="0 0 100 135">
+      <Defs>
+        <RadialGradient id={bg} cx="50%" cy="35%" r="65%">
+          <Stop offset="0" stopColor="#3d0a0a" />
+          <Stop offset="1" stopColor="#150404" />
+        </RadialGradient>
+        <RadialGradient id={face} cx="45%" cy="38%" r="60%">
+          <Stop offset="0" stopColor="#c0392b" />
+          <Stop offset="1" stopColor="#7a1515" />
+        </RadialGradient>
+        <RadialGradient id={glow} cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor="#e74c3c" stopOpacity="0.3" />
+          <Stop offset="1" stopColor="#e74c3c" stopOpacity="0" />
+        </RadialGradient>
+      </Defs>
+      <Rect width="100" height="135" rx="6" fill={`url(#${bg})`} />
+      <Ellipse cx="50" cy="50" rx="46" ry="50" fill={`url(#${glow})`} />
+      <Ellipse cx="50" cy="52" rx="34" ry="40" fill="#c8bfa0" opacity="0.5" />
+      <Path d="M18,52 Q10,80 16,105 Q24,100 26,78" fill="#ddd0b0" />
+      <Path d="M82,52 Q90,80 84,105 Q76,100 74,78" fill="#ccc0a0" opacity="0.8" />
+      <Path d="M34,44 Q24,24 32,10 Q40,24 38,42" fill="#8B1010" stroke="#5a0a0a" strokeWidth="0.8" />
+      <Path d="M34,44 Q28,26 33,12" fill="#6a0808" opacity="0.5" />
+      <Path d="M66,44 Q76,24 68,10 Q60,24 62,42" fill="#8B1010" stroke="#5a0a0a" strokeWidth="0.8" />
+      <Path d="M66,44 Q72,26 67,12" fill="#6a0808" opacity="0.5" />
+      <Ellipse cx="50" cy="65" rx="28" ry="33" fill={`url(#${face})`} />
+      <Path d="M22,48 Q16,64 18,82" fill="none" stroke="#e8dfc0" strokeWidth="6" strokeLinecap="round" opacity="0.9" />
+      <Path d="M26,44 Q20,60 22,76" fill="none" stroke="#d8cfb0" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+      <Path d="M78,48 Q84,64 82,82" fill="none" stroke="#d8cfb0" strokeWidth="5" strokeLinecap="round" opacity="0.7" />
+      <Path d="M34,54 Q41,50 47,54" fill="none" stroke="#4a0808" strokeWidth="2" strokeLinecap="round" />
+      <Path d="M53,54 Q59,50 66,54" fill="none" stroke="#4a0808" strokeWidth="2" strokeLinecap="round" />
+      <Ellipse cx="41" cy="62" rx="7" ry="5.5" fill="#120404" />
+      <Ellipse cx="59" cy="62" rx="7" ry="5.5" fill="#120404" />
+      <Ellipse cx="41" cy="62" rx="4" ry="4" fill="#e74c3c" />
+      <Ellipse cx="59" cy="62" rx="4" ry="4" fill="#e74c3c" />
+      <Ellipse cx="41" cy="61" rx="2" ry="2" fill="#ff6b5b" opacity="0.6" />
+      <Ellipse cx="59" cy="61" rx="2" ry="2" fill="#ff6b5b" opacity="0.6" />
+      <Circle cx="43" cy="60" r="1.2" fill="rgba(255,200,200,0.5)" />
+      <Circle cx="61" cy="60" r="1.2" fill="rgba(255,200,200,0.5)" />
+      <Path d="M48,74 Q50,78 52,74" fill="none" stroke="#7a1818" strokeWidth="1.3" strokeLinecap="round" />
+      <Path d="M40,84 Q50,93 62,86" fill="none" stroke="#5a0f0f" strokeWidth="2" strokeLinecap="round" />
+      <Path d="M40,84 Q44,88 48,86" fill="#7a1818" opacity="0.4" />
+      <Circle cx="21.5" cy="70" r="4" fill="#f0c040" stroke="#a08020" strokeWidth="0.8" />
+      <Circle cx="21.5" cy="70" r="2" fill="#ffd060" />
+      <Path d="M26,96 Q38,105 50,103 Q62,105 74,96 L80,120 Q50,132 20,120 Z" fill="#120508" />
+      <Path d="M42,97 L50,104 L58,97" fill="none" stroke="#2a0a0a" strokeWidth="1.5" />
+      <Rect x="72" y="108" width="2.5" height="18" rx="1" fill="#8b6914" />
+      <Rect x="69" y="107" width="8" height="3" rx="1" fill="#a08020" />
+      {showLabel && (
+        <SvgText
+          x="50"
+          y="132"
+          textAnchor="middle"
+          fill="#8b2020"
+          fontSize="6.5"
+          fontFamily="serif"
+          letterSpacing="1.5"
+          fontWeight="bold"
+        >
+          РАЗБОЙНИК
+        </SvgText>
+      )}
     </Svg>
   )
 }
 
-// ─── SVG-портрет Зента (монах) ──────────────────────────────────────────────
-function ZentSVG({ size }: { size: number }) {
-  const s = size
+function ZentSVG({ size, showLabel }: { size: number; showLabel: boolean }) {
+  const uid = React.useMemo(() => Math.random().toString(36).slice(2, 8), [])
+  const bg = `zentBg_${uid}`
+  const face = `zentFace_${uid}`
+  const glow = `zentGlow_${uid}`
   return (
-    <Svg width={s} height={s} viewBox="0 0 100 100">
-      <Circle cx="50" cy="50" r="50" fill={Colors.surface} />
-      <Circle cx="50" cy="28" r="18" fill="none" stroke={Colors.accentZent} strokeWidth="1.5" strokeDasharray="3 2" opacity="0.6" />
-      <Ellipse cx="50" cy="35" rx="13" ry="15" fill="#8B6914" />
-      <Ellipse cx="44" cy="33" rx="2.5" ry="2" fill="#1a3a1a" />
-      <Ellipse cx="56" cy="33" rx="2.5" ry="2" fill="#1a3a1a" />
-      <Circle cx="44" cy="33" r="1.5" fill="#2ecc71" />
-      <Circle cx="56" cy="33" r="1.5" fill="#2ecc71" />
-      <Path d="M41 29 Q44 27 47 29" stroke="#6a4a1a" strokeWidth="0.8" fill="none" />
-      <Path d="M53 29 Q56 27 59 29" stroke="#6a4a1a" strokeWidth="0.8" fill="none" />
-      <Line x1="46" y1="39" x2="54" y2="39" stroke="#6a4a1a" strokeWidth="0.8" />
-      <Path d="M37 32 Q37 20 50 20 Q63 20 63 32" fill="#2a2a2a" />
-      <Path d="M40 25 Q43 20 46 22" stroke="#e8d5b0" strokeWidth="1" fill="none" opacity="0.6" />
-      <Path d="M54 22 Q57 20 60 25" stroke="#e8d5b0" strokeWidth="1" fill="none" opacity="0.6" />
-      <Path d="M30 55 Q35 50 50 50 Q65 50 70 55 L75 100 L25 100 Z" fill="#e8e0d0" />
-      <Path d="M45 60 L50 55 L55 60 L50 65 Z" fill="none" stroke={Colors.accentZent} strokeWidth="1" opacity="0.7" />
-      <Line x1="35" y1="70" x2="65" y2="70" stroke={Colors.accentZent} strokeWidth="0.8" opacity="0.5" />
-      <Rect x="44" y="48" width="12" height="5" fill="#8B6914" />
-      <Path d="M43 42 Q50 48 57 42" fill="#3a3530" />
-      <Path d="M46 44 Q50 47 54 44" stroke="#e8d5b0" strokeWidth="0.8" fill="none" opacity="0.5" />
+    <Svg width={size} height={size * 1.35} viewBox="0 0 100 135">
+      <Defs>
+        <RadialGradient id={bg} cx="50%" cy="35%" r="65%">
+          <Stop offset="0" stopColor="#081828" />
+          <Stop offset="1" stopColor="#040c14" />
+        </RadialGradient>
+        <RadialGradient id={face} cx="45%" cy="38%" r="60%">
+          <Stop offset="0" stopColor="#c8a07a" />
+          <Stop offset="1" stopColor="#8a6840" />
+        </RadialGradient>
+        <RadialGradient id={glow} cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor="#3498db" stopOpacity="0.2" />
+          <Stop offset="1" stopColor="#3498db" stopOpacity="0" />
+        </RadialGradient>
+      </Defs>
+      <Rect width="100" height="135" rx="6" fill={`url(#${bg})`} />
+      <Ellipse cx="50" cy="50" rx="46" ry="50" fill={`url(#${glow})`} />
+      <Ellipse cx="50" cy="112" rx="42" ry="32" fill="#ccc8b8" />
+      <Ellipse cx="50" cy="44" rx="26" ry="27" fill="#252020" />
+      <Path d="M28,36 Q26,52 28,66" fill="none" stroke="#aaa090" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+      <Path d="M32,32 Q30,48 32,60" fill="none" stroke="#888070" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+      <Path d="M68,36 Q70,52 68,66" fill="none" stroke="#aaa090" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
+      <Path d="M50,20 Q48,32 50,44" fill="none" stroke="#888070" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+      <Ellipse cx="50" cy="68" rx="23" ry="29" fill={`url(#${face})`} />
+      <Path d="M37,54 Q50,52 63,54" fill="none" stroke="#7a6040" strokeWidth="0.7" opacity="0.5" />
+      <Path d="M39,57 Q50,55 61,57" fill="none" stroke="#7a6040" strokeWidth="0.5" opacity="0.4" />
+      <Path d="M27,65 Q30,63 33,65" fill="none" stroke="#7a6040" strokeWidth="0.8" opacity="0.5" />
+      <Path d="M67,65 Q70,63 73,65" fill="none" stroke="#7a6040" strokeWidth="0.8" opacity="0.5" />
+      <Path d="M33,58 Q40,55 47,58" fill="none" stroke="#3a3020" strokeWidth="2.5" strokeLinecap="round" />
+      <Path d="M53,58 Q60,55 67,58" fill="none" stroke="#3a3020" strokeWidth="2.5" strokeLinecap="round" />
+      <Ellipse cx="40" cy="65" rx="7" ry="5" fill="#0f1a0a" />
+      <Ellipse cx="60" cy="65" rx="7" ry="5" fill="#0f1a0a" />
+      <Ellipse cx="40" cy="65" rx="4.5" ry="3.5" fill="#2e7d32" />
+      <Ellipse cx="60" cy="65" rx="4.5" ry="3.5" fill="#2e7d32" />
+      <Ellipse cx="40" cy="64" rx="2" ry="1.8" fill="#4caf50" opacity="0.7" />
+      <Ellipse cx="60" cy="64" rx="2" ry="1.8" fill="#4caf50" opacity="0.7" />
+      <Circle cx="42" cy="63.5" r="1.2" fill="rgba(200,255,200,0.35)" />
+      <Circle cx="62" cy="63.5" r="1.2" fill="rgba(200,255,200,0.35)" />
+      <Path d="M33,69 Q40,72 47,69" fill="none" stroke="#7a6040" strokeWidth="1" opacity="0.35" />
+      <Path d="M53,69 Q60,72 67,69" fill="none" stroke="#7a6040" strokeWidth="1" opacity="0.35" />
+      <Path d="M47,76 Q50,81 53,76" fill="none" stroke="#7a6040" strokeWidth="1.4" strokeLinecap="round" />
+      <Path d="M39,78 Q37,85 39,90" fill="none" stroke="#7a6040" strokeWidth="0.8" opacity="0.4" />
+      <Path d="M61,78 Q63,85 61,90" fill="none" stroke="#7a6040" strokeWidth="0.8" opacity="0.4" />
+      <Path d="M40,90 Q50,89 60,90" fill="none" stroke="#6a4820" strokeWidth="1.8" strokeLinecap="round" />
+      <Ellipse cx="50" cy="94" rx="16" ry="6" fill="#2a2018" opacity="0.3" />
+      <Path d="M30,98 Q50,110 70,98 L76,120 Q50,132 24,120 Z" fill="#d4d0c0" />
+      <Path d="M42,100 L50,108 L58,100" fill="none" stroke="#b8b4a4" strokeWidth="1.5" />
+      <Path d="M32,105 Q50,114 68,105" fill="none" stroke="#8b6914" strokeWidth="0.8" opacity="0.6" />
+      <Path d="M28,112 Q50,122 72,112" fill="none" stroke="#8b6914" strokeWidth="0.5" opacity="0.4" />
+      {showLabel && (
+        <SvgText
+          x="50"
+          y="132"
+          textAnchor="middle"
+          fill="#2980b9"
+          fontSize="6.5"
+          fontFamily="serif"
+          letterSpacing="1.5"
+          fontWeight="bold"
+        >
+          МОНАХ
+        </SvgText>
+      )}
     </Svg>
   )
 }
-
-const styles = StyleSheet.create({})

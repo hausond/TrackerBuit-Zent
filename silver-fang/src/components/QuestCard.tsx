@@ -15,19 +15,25 @@ interface Props {
 
 export function QuestCard({ quest, progress, target, completed }: Props) {
   const ratio = target > 0 ? Math.min(progress / target, 1) : 0
+  const accent = completed ? Colors.success : Colors.gold
 
   return (
-    <DndCard style={[styles.card, completed && styles.completedCard]}>
+    <DndCard accent={completed ? Colors.success : Colors.bronze} style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.icon}>{quest.icon}</Text>
+        <View style={[styles.iconWrap, { borderColor: accent + '70', backgroundColor: accent + '14' }]}>
+          <Text style={styles.icon}>{quest.icon}</Text>
+        </View>
         <View style={styles.titleBlock}>
-          <Text style={[styles.name, completed && styles.completedName]}>{quest.name}</Text>
+          <View style={styles.nameRow}>
+            {completed ? <Text style={styles.doneFleur}>❦ </Text> : null}
+            <Text style={[styles.name, { color: accent }]}>{quest.name}</Text>
+          </View>
           <Text style={styles.description}>{quest.description}</Text>
         </View>
-        <Text style={styles.xp}>+{quest.xpReward} XP</Text>
+        <Text style={[styles.xp, { color: accent }]}>+{quest.xpReward}</Text>
       </View>
       <View style={styles.progressTrack}>
-        <View style={[styles.progressFill, { width: `${ratio * 100}%` as any, backgroundColor: completed ? Colors.success : Colors.gold }]} />
+        <View style={[styles.progressFill, { width: `${ratio * 100}%` as const, backgroundColor: accent }]} />
       </View>
       <Text style={styles.progressText}>
         {completed ? '✓ Выполнено' : `${progress} / ${target}`}
@@ -40,56 +46,69 @@ const styles = StyleSheet.create({
   card: {
     marginBottom: Spacing.md,
   },
-  completedCard: {
-    borderColor: Colors.success,
-  },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     marginBottom: Spacing.sm,
+    gap: Spacing.sm,
+  },
+  iconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   icon: {
-    fontSize: 24,
-    marginRight: Spacing.sm,
+    fontSize: 20,
   },
   titleBlock: {
     flex: 1,
   },
+  nameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  doneFleur: {
+    color: Colors.success,
+    fontSize: 12,
+  },
   name: {
-    fontFamily: Typography.fontDisplayRegular,
-    color: Colors.gold,
-    fontSize: Typography.sizeSmall,
+    fontFamily: Typography.fontDisplay,
+    fontSize: 14,
+    letterSpacing: 0.5,
     marginBottom: 2,
   },
-  completedName: {
-    color: Colors.success,
-  },
   description: {
-    fontFamily: Typography.fontBody,
+    fontFamily: Typography.fontBodyItalic,
     color: Colors.textMuted,
-    fontSize: Typography.sizeTiny,
+    fontSize: 12,
+    lineHeight: 17,
   },
   xp: {
-    fontFamily: Typography.fontBodyBold,
-    color: Colors.xpColor,
-    fontSize: Typography.sizeSmall,
-    marginLeft: Spacing.sm,
+    fontFamily: Typography.fontDisplay,
+    fontSize: 14,
+    letterSpacing: 0.5,
   },
   progressTrack: {
     height: 6,
-    backgroundColor: Colors.surfaceLight,
+    backgroundColor: Colors.background,
     borderRadius: 3,
     marginBottom: 4,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: Colors.bronze + '50',
   },
   progressFill: {
     height: '100%',
-    borderRadius: 3,
+    borderRadius: 2,
   },
   progressText: {
-    fontFamily: Typography.fontBody,
+    fontFamily: Typography.fontDisplayRegular,
     color: Colors.textMuted,
-    fontSize: Typography.sizeTiny,
+    fontSize: 10,
+    letterSpacing: 1.5,
     textAlign: 'right',
   },
 })

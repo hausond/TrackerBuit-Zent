@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silver Fang — Серебряный Клык</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0c0906;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Text', Georgia, serif;
+      overflow: hidden;
+    }
+
+    /* Subtle ambient texture on body */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(139,105,20,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 70%, rgba(192,57,43,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Phone shell */
+    #shell {
+      width: 390px;
+      height: 844px;
+      background: #1a1208;
+      border-radius: 44px;
+      box-shadow:
+        0 0 0 1px rgba(139,105,20,0.3),
+        0 0 0 8px #0c0906,
+        0 0 0 9px rgba(139,105,20,0.15),
+        0 40px 80px rgba(0,0,0,0.8),
+        0 0 60px rgba(139,105,20,0.08);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Status bar */
+    #status-bar {
+      height: 44px;
+      background: #0f0b06;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px 0 32px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(139,105,20,0.15);
+    }
+    #status-bar .time {
+      color: #e8d5b0;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    #status-bar .icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #9a8060;
+      font-size: 11px;
+    }
+
+    /* Home indicator */
+    #home-indicator {
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0b06;
+      flex-shrink: 0;
+    }
+    #home-indicator::after {
+      content: '';
+      width: 120px;
+      height: 4px;
+      background: rgba(139,105,20,0.4);
+      border-radius: 2px;
+    }
+
+    #root {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Right-side label */
+    #frame-label {
+      position: absolute;
+      right: -140px;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: left;
+    }
+    #frame-label .guild-name {
+      color: rgba(240,192,64,0.7);
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    #frame-label .guild-sub {
+      color: rgba(154,128,96,0.5);
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      font-size: 13px;
+      display: block;
+    }
+    #frame-label .version {
+      color: rgba(106,88,64,0.4);
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      display: block;
+      margin-top: 16px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139,105,20,0.4); border-radius: 2px; }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+    @keyframes xpFloat {
+      0%   { transform: translateY(0)   scale(1);   opacity: 1; }
+      60%  { transform: translateY(-32px) scale(1.15); opacity: 1; }
+      100% { transform: translateY(-56px) scale(0.9);  opacity: 0; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+
+    /* Button reset */
+    button { outline: none; }
+    button:active { opacity: 0.75; }
+
+    /* Responsive: scale phone down on small screens */
+    @media (max-height: 900px), (max-width: 600px) {
+      #shell {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      #frame-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="shell">
+    <!-- Status bar -->
+    <div id="status-bar">
+      <span class="time">21:40</span>
+      <div class="icons">
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+          <rect x="0" y="4" width="3" height="7" rx="0.5" fill="#9a8060"/>
+          <rect x="4.5" y="2.5" width="3" height="8.5" rx="0.5" fill="#9a8060"/>
+          <rect x="9" y="0" width="3" height="11" rx="0.5" fill="#9a8060"/>
+          <rect x="13.5" y="0" width="2.5" height="11" rx="0.5" fill="#e8d5b0"/>
+        </svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+          <path d="M7.5 2.5 C4.5 2.5 1.8 3.8 0 5.9 L1.5 7.4 C2.9 5.8 5.1 4.7 7.5 4.7 C9.9 4.7 12.1 5.8 13.5 7.4 L15 5.9 C13.2 3.8 10.5 2.5 7.5 2.5Z" fill="#9a8060"/>
+          <circle cx="7.5" cy="9.5" r="1.5" fill="#e8d5b0"/>
+        </svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+          <rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#9a8060"/>
+          <rect x="2" y="2" width="16" height="8" rx="1.5" fill="#e8d5b0"/>
+          <path d="M22.5 4v4a2 2 0 0 0 0-4z" fill="#9a8060"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- React app -->
+    <div id="root"></div>
+
+    <!-- Home indicator -->
+    <div id="home-indicator"></div>
+  </div>
+
+  <!-- Floating label -->
+  <div id="frame-label">
+    <span class="guild-name">СЕРЕБРЯНЫЙ КЛЫК</span>
+    <span class="guild-sub">Фитнес-RPG прототип</span>
+    <span class="version">v1.0 · SILVER FANG</span>
+  </div>
+
+  <!-- Load scripts in dependency order -->
+  <script type="text/babel" src="sf-data.jsx"></script>
+  <script type="text/babel" src="sf-components.jsx"></script>
+  <script type="text/babel" src="sf-app.jsx"></script>
+
+</body>
+</html>

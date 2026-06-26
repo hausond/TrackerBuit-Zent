@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Silver Fang — Серебряный Клык · PDF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1a1208; --surface: #2d1f0e; --surface2: #3d2a14;
+      --bronze: #8b6914; --gold: #f0c040; --goldDim: #a08020;
+      --text: #e8d5b0; --muted: #9a8060; --dim: #6a5840;
+      --success: #27ae60; --streak: #e67e22;
+      --byut: #c0392b; --zent: #2980b9;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0704;
+      font-family: 'Crimson Text', Georgia, serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── PAGE ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #0a0704;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      break-after: page;
+      break-inside: avoid;
+      position: relative;
+      padding: 12mm;
+    }
+
+    /* ── PHONE SHELL ── */
+    .phone {
+      width: 320px;
+      height: 692px;
+      background: var(--bg);
+      border-radius: 36px;
+      box-shadow:
+        0 0 0 1px rgba(139,105,20,0.35),
+        0 0 0 7px #080604,
+        0 0 0 8px rgba(139,105,20,0.12),
+        0 24px 60px rgba(0,0,0,0.9);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .status-bar {
+      height: 36px; background: #0f0b06; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px 0 26px;
+      border-bottom: 1px solid rgba(139,105,20,0.15);
+    }
+    .status-time { color: var(--text); font-family: 'Cinzel',serif; font-size: 11px; letter-spacing: 1px; }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+    .screen-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+    .home-ind { height: 16px; background: #0f0b06; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .home-ind::after { content:''; width: 96px; height: 3px; background: rgba(139,105,20,0.35); border-radius: 2px; }
+    .bottom-nav { display: flex; background: #0f0b06; border-top: 1px solid rgba(139,105,20,0.3); flex-shrink: 0; }
+    .nav-tab { flex: 1; padding: 8px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-icon { font-size: 14px; }
+    .nav-label { font-family: 'Cinzel',serif; font-size: 6px; letter-spacing: 0.5px; }
+    .nav-dot { width: 16px; height: 1.5px; border-radius: 1px; }
+
+    /* ── INNER SCROLL AREA ── */
+    .scroll { flex: 1; overflow: hidden; padding: 0 11px 10px; }
+
+    /* ── SECTION HEADER ── */
+    .sec-label { color: var(--goldDim); font-family: 'Cinzel',serif; font-size: 7px; letter-spacing: 3px; margin-bottom: 4px; }
+    .sec-title  { color: var(--gold);    font-family: 'Cinzel',serif; font-size: 15px; letter-spacing: 1px; line-height: 1.2; }
+    .sec-sub    { color: var(--muted);   font-family: 'Crimson Text',serif; font-style:italic; font-size: 10px; margin-top: 2px; }
+
+    /* ── DND CARD ── */
+    .card {
+      background: var(--surface);
+      border-radius: 6px; padding: 11px 11px;
+      position: relative; margin-bottom: 8px;
+    }
+    .card::before, .card::after,
+    .card-tl, .card-tr, .card-bl, .card-br {
+      content:''; position: absolute; width: 8px; height: 8px;
+    }
+    .corner { position: absolute; width: 8px; height: 8px; }
+    .corner.tl { top:4px; left:4px;   border-top:1px solid var(--bronze); border-left:1px solid var(--bronze); }
+    .corner.tr { top:4px; right:4px;  border-top:1px solid var(--bronze); border-right:1px solid var(--bronze); }
+    .corner.bl { bottom:4px; left:4px;  border-bottom:1px solid var(--bronze); border-left:1px solid var(--bronze); }
+    .corner.br { bottom:4px; right:4px; border-bottom:1px solid var(--bronze); border-right:1px solid var(--bronze); }
+
+    /* ── RUNIC CHECKBOX ── */
+    .rune-row { display:flex; align-items:center; gap:9px; padding: 6px 7px; }
+    .rune-box { width:18px; height:18px; flex-shrink:0; transform:rotate(45deg);
+      border:1.5px solid var(--bronze); background: rgba(139,105,20,0.07); }
+    .rune-box.done { border-color:var(--success); background:rgba(39,174,96,0.15); }
+    .rune-check { width:7px; height:7px; background:var(--success); margin: auto; display:block; margin-top:4px; }
+    .rune-text { color: var(--text); font-family:'Crimson Text',serif; font-size:12px; flex:1; line-height:1.3; }
+    .rune-text.done { color:var(--muted); text-decoration:line-through; }
+    .rune-sub { color:var(--dim); font-size:9px; font-family:'Crimson Text',serif; margin-top:1px; }
+    .rune-xp  { color:var(--gold); font-family:'Cinzel',serif; font-size:8px; flex-shrink:0; }
+
+    /* ── XP BAR ── */
+    .xp-wrap { margin-bottom: 4px; }
+    .xp-labels { display:flex; justify-content:space-between; margin-bottom:3px; }
+    .xp-key { color:var(--gold); font-family:'Cinzel',serif; font-size:7px; letter-spacing:1.5px; }
+    .xp-val { color:var(--muted); font-family:'Cinzel',serif; font-size:7px; }
+    .xp-track { height:7px; background:#1a1208; border:1px solid rgba(139,105,20,0.4); border-radius:2px; overflow:hidden; position:relative; }
+    .xp-fill  { height:100%; border-radius:1px 0 0 1px; }
+    .xp-tick  { position:absolute; top:0; bottom:0; width:1px; background:rgba(139,105,20,0.35); }
+
+    /* ── ORNAMENT ── */
+    .ornament { display:flex; align-items:center; gap:6px; margin: 6px 0; }
+    .orn-line { flex:1; height:1px; }
+    .orn-line.l { background:linear-gradient(90deg,transparent,rgba(139,105,20,0.6)); }
+    .orn-line.r { background:linear-gradient(90deg,rgba(139,105,20,0.6),transparent); }
+
+    /* ── STREAK BADGE ── */
+    .streak-badge { display:inline-flex; align-items:center; gap:4px;
+      background:rgba(230,126,34,0.12); border:1px solid rgba(230,126,34,0.5);
+      border-radius:14px; padding:3px 9px; }
+    .streak-num  { color:var(--streak); font-family:'Cinzel',serif; font-size:11px; font-weight:700; }
+    .streak-text { color:var(--muted); font-size:9px; }
+
+    /* ── PAGE LABEL (outside phone) ── */
+    .page-label {
+      position: absolute; right: 14mm; top: 50%;
+      transform: translateY(-50%);
+      text-align: left; max-width: 38mm;
+    }
+    .pl-num   { color: rgba(240,192,64,0.25); font-family:'Cinzel',serif; font-size: 40px; line-height:1; display:block; }
+    .pl-name  { color: rgba(240,192,64,0.6);  font-family:'Cinzel',serif; font-size: 11px; letter-spacing:2px; display:block; margin-bottom:6px; }
+    .pl-desc  { color: rgba(154,128,96,0.5);  font-family:'Crimson Text',serif; font-style:italic; font-size:10px; line-height:1.5; display:block; }
+
+    /* ── COVER ── */
+    .cover-page {
+      display: flex; flex-direction:column; align-items:center; justify-content:center;
+      width: 210mm; min-height: 297mm;
+      background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(139,105,20,0.08),transparent 70%), #0a0704;
+      break-after: page;
+    }
+    .cover-crest { display:flex; flex-direction:column; align-items:center; }
+    .cover-subtitle { color: rgba(154,128,96,0.55); font-family:'Cinzel',serif; font-size:10px; letter-spacing:4px; margin-bottom:14px; }
+    .cover-title { color: var(--gold); font-family:'Cinzel',serif; font-size:34px; letter-spacing:4px; text-align:center; line-height:1.2;
+      text-shadow: 0 0 40px rgba(240,192,64,0.3); margin-bottom:6px; }
+    .cover-rus   { color: rgba(240,192,64,0.5); font-family:'Cinzel',serif; font-size:14px; letter-spacing:3px; margin-bottom:28px; }
+    .cover-divider { width:200px; height:1px; background:linear-gradient(90deg,transparent,rgba(139,105,20,0.6),transparent); margin: 20px 0; }
+    .cover-desc { color:rgba(154,128,96,0.6); font-family:'Crimson Text',serif; font-style:italic; font-size:14px;
+      text-align:center; max-width:340px; line-height:1.8; }
+    .cover-chars { display:flex; gap:24px; align-items:flex-start; margin: 24px 0; }
+    .cover-char { text-align:center; }
+    .cover-char-name { font-family:'Cinzel',serif; font-size:12px; letter-spacing:1px; margin-top:6px; }
+    .cover-char-class { font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px; color:var(--dim); margin-top:2px; }
+    .cover-footer { color:rgba(106,88,64,0.35); font-family:'Cinzel',serif; font-size:8px; letter-spacing:3px; margin-top:32px; }
+
+    /* ── WEEK STRIP ── */
+    .week-strip { display:flex; gap:4px; margin-bottom:10px; }
+    .week-day { flex:1; padding:5px 2px 4px; border-radius:4px; text-align:center;
+      border:1px solid rgba(139,105,20,0.35); display:flex; flex-direction:column; align-items:center; gap:1px; }
+    .week-day.active { background:rgba(192,57,43,0.18); border-color:#c0392b; }
+    .week-day.active.zent { background:rgba(41,128,185,0.18); border-color:#2980b9; }
+    .week-day.today { border-color:rgba(240,192,64,0.5); }
+    .week-day.rest-d { opacity:0.6; }
+    .wd-label { font-family:'Cinzel',serif; font-size:7px; color:var(--muted); }
+    .wd-label.active { color:#c0392b; }
+    .wd-dot { font-size:8px; }
+
+    /* ── EX CARD ── */
+    .ex-card { background:var(--surface); border-radius:5px; padding:8px 9px; margin-bottom:6px; }
+    .ex-num  { color:var(--dim); font-family:'Cinzel',serif; font-size:8px; }
+    .ex-name { color:var(--text); font-family:'Crimson Text',serif; font-size:13px; font-weight:600; }
+    .ex-sets { font-family:'Cinzel',serif; font-size:9px; margin: 2px 0 3px; }
+    .ex-desc { color:var(--muted); font-family:'Crimson Text',serif; font-style:italic; font-size:10px; line-height:1.3; }
+
+    /* ── NUTRITION ── */
+    .kcal-bar  { height:7px; background:#1a1208; border:1px solid rgba(139,105,20,0.35); border-radius:2px; overflow:hidden; margin-bottom:8px; }
+    .macro-row { display:flex; gap:6px; }
+    .macro-box { flex:1; text-align:center; padding:5px 0; border-radius:4px; }
+    .macro-val { font-family:'Cinzel',serif; font-size:13px; line-height:1; }
+    .macro-lbl { font-size:8px; color:var(--dim); margin-top:2px; }
+    .meal-time { color:var(--dim); font-size:8px; font-family:'Crimson Text',serif; }
+    .meal-name { font-family:'Cinzel',serif; font-size:11px; line-height:1.3; margin: 2px 0 1px; }
+    .meal-real { color:var(--dim); font-family:'Crimson Text',serif; font-style:italic; font-size:10px; margin-bottom:5px; }
+    .meal-tag  { font-family:'Cinzel',serif; font-size:8px; padding:1px 5px; border-radius:2px; }
+
+    /* ── QUEST ── */
+    .q-name { color:var(--text); font-family:'Cinzel',serif; font-size:12px; }
+    .q-desc { color:var(--muted); font-family:'Crimson Text',serif; font-style:italic; font-size:11px; margin-top:2px; }
+    .q-bar  { height:5px; background:#1a1208; border:1px solid rgba(139,105,20,0.35); border-radius:2px; overflow:hidden; margin-top:7px; }
+
+    /* ── PROFILE ── */
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:10px; }
+    .stat-card { background:var(--surface); border-radius:5px; padding:9px 10px; }
+    .stat-icon { font-size:13px; margin-bottom:3px; }
+    .stat-val  { color:var(--gold); font-family:'Cinzel',serif; font-size:16px; line-height:1; }
+    .stat-lbl  { color:var(--dim); font-family:'Crimson Text',serif; font-size:10px; margin-top:3px; line-height:1.3; }
+
+    .ach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .ach-cell { background:var(--surface); border-radius:6px; padding:9px 5px; text-align:center; }
+    .ach-cell.unlocked { background:rgba(240,192,64,0.1); border:1px solid rgba(240,192,64,0.3); }
+    .ach-cell.locked   { border:1px solid rgba(139,105,20,0.2); opacity:0.55; }
+    .ach-icon { font-size:18px; margin-bottom:3px; }
+    .ach-name { color:var(--gold); font-family:'Cinzel',serif; font-size:7px; line-height:1.3; }
+    .ach-name.locked { color:var(--dim); }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #0a0704; }
+      .page, .cover-page { break-after: page; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     PAGE 0 · COVER
+══════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-crest">
+    <!-- Guild crest SVG -->
+    <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:20px">
+      <defs>
+        <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f0c040" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#f0c040" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="45" cy="45" r="44" fill="url(#cg)" stroke="rgba(139,105,20,0.4)" stroke-width="1"/>
+      <circle cx="45" cy="45" r="36" fill="none" stroke="rgba(139,105,20,0.25)" stroke-width="0.5"/>
+      <!-- Shield -->
+      <path d="M45,14 L68,24 L68,50 Q68,66 45,76 Q22,66 22,50 L22,24 Z" fill="rgba(45,31,14,0.9)" stroke="#8b6914" stroke-width="1.2"/>
+      <!-- Fang -->
+      <path d="M38,32 L45,58 L52,32 Q48,28 45,26 Q42,28 38,32Z" fill="#f0c040" opacity="0.9"/>
+      <path d="M33,35 L40,56 L45,58 L38,32 Q35,33 33,35Z" fill="#a08020" opacity="0.7"/>
+      <!-- Stars -->
+      <polygon points="45,12 46.5,17 51,17 47.5,20 49,25 45,22 41,25 42.5,20 39,17 43.5,17" fill="#f0c040" opacity="0.6"/>
+    </svg>
+
+    <div class="cover-subtitle">ГИЛЬДИЯ ИСКАТЕЛЕЙ ПРИКЛЮЧЕНИЙ</div>
+    <div class="cover-title">SILVER FANG</div>
+    <div class="cover-rus">СЕРЕБРЯНЫЙ КЛЫК</div>
+
+    <div class="cover-divider"></div>
+
+    <div class="cover-desc">Фитнес-приложение в стиле тёмного фэнтези.<br>Тренировки, питание и RPG-прогрессия<br>под руководством двух наставников.</div>
+
+    <!-- Portraits side by side -->
+    <div class="cover-chars">
+      <div class="cover-char">
+        <!-- Byut mini portrait -->
+        <svg width="72" height="97" viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="pb1" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#3d0a0a"/><stop offset="100%" stop-color="#150404"/></radialGradient>
+            <radialGradient id="pf1" cx="45%" cy="38%" r="60%"><stop offset="0%" stop-color="#c0392b"/><stop offset="100%" stop-color="#7a1515"/></radialGradient>
+          </defs>
+          <rect width="100" height="135" rx="6" fill="url(#pb1)"/>
+          <ellipse cx="50" cy="52" rx="34" ry="40" fill="#c8bfa0" opacity="0.4"/>
+          <path d="M18,52 Q10,80 16,105 Q24,100 26,78" fill="#ddd0b0"/>
+          <path d="M82,52 Q90,80 84,105 Q76,100 74,78" fill="#ccc0a0" opacity="0.8"/>
+          <path d="M34,44 Q24,24 32,10 Q40,24 38,42" fill="#8B1010" stroke="#5a0a0a" stroke-width="0.8"/>
+          <path d="M66,44 Q76,24 68,10 Q60,24 62,42" fill="#8B1010" stroke="#5a0a0a" stroke-width="0.8"/>
+          <ellipse cx="50" cy="65" rx="28" ry="33" fill="url(#pf1)"/>
+          <path d="M22,48 Q16,64 18,82" fill="none" stroke="#e8dfc0" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+          <path d="M78,48 Q84,64 82,82" fill="none" stroke="#d8cfb0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+          <path d="M34,54 Q41,50 47,54" fill="none" stroke="#4a0808" stroke-width="2" stroke-linecap="round"/>
+          <path d="M53,54 Q59,50 66,54" fill="none" stroke="#4a0808" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="41" cy="62" rx="7" ry="5.5" fill="#120404"/><ellipse cx="59" cy="62" rx="7" ry="5.5" fill="#120404"/>
+          <ellipse cx="41" cy="62" rx="4" ry="4" fill="#e74c3c"/><ellipse cx="59" cy="62" rx="4" ry="4" fill="#e74c3c"/>
+          <circle cx="43" cy="60" r="1.2" fill="rgba(255,200,200,0.5)"/><circle cx="61" cy="60" r="1.2" fill="rgba(255,200,200,0.5)"/>
+          <path d="M48,74 Q50,78 52,74" fill="none" stroke="#7a1818" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M40,84 Q50,93 62,86" fill="none" stroke="#5a0f0f" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="21.5" cy="70" r="4" fill="#f0c040" stroke="#a08020" stroke-width="0.8"/>
+          <path d="M26,96 Q38,105 50,103 Q62,105 74,96 L80,120 Q50,132 20,120 Z" fill="#120508"/>
+          <text x="50" y="132" text-anchor="middle" fill="#8b2020" font-size="6.5" font-family="serif" letter-spacing="1.5" font-weight="bold">РАЗБОЙНИК</text>
+        </svg>
+        <div class="cover-char-name" style="color:#c0392b">Бьют</div>
+        <div class="cover-char-class">Демонит · Разбойник</div>
+        <div style="color:rgba(192,57,43,0.5);font-family:'Crimson Text',serif;font-style:italic;font-size:9px;margin-top:4px;max-width:80px">1600 ккал/день</div>
+      </div>
+      <div style="width:1px;background:rgba(139,105,20,0.3);align-self:stretch;margin:8px 0"></div>
+      <div class="cover-char">
+        <!-- Zent mini portrait -->
+        <svg width="72" height="97" viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="pb2" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#081828"/><stop offset="100%" stop-color="#040c14"/></radialGradient>
+            <radialGradient id="pf2" cx="45%" cy="38%" r="60%"><stop offset="0%" stop-color="#c8a07a"/><stop offset="100%" stop-color="#8a6840"/></radialGradient>
+          </defs>
+          <rect width="100" height="135" rx="6" fill="url(#pb2)"/>
+          <ellipse cx="50" cy="44" rx="26" ry="27" fill="#252020"/>
+          <path d="M28,36 Q26,52 28,66" fill="none" stroke="#aaa090" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          <path d="M68,36 Q70,52 68,66" fill="none" stroke="#aaa090" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          <ellipse cx="50" cy="68" rx="23" ry="29" fill="url(#pf2)"/>
+          <path d="M37,54 Q50,52 63,54" fill="none" stroke="#7a6040" stroke-width="0.7" opacity="0.5"/>
+          <path d="M33,58 Q40,55 47,58" fill="none" stroke="#3a3020" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M53,58 Q60,55 67,58" fill="none" stroke="#3a3020" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="40" cy="65" rx="7" ry="5" fill="#0f1a0a"/><ellipse cx="60" cy="65" rx="7" ry="5" fill="#0f1a0a"/>
+          <ellipse cx="40" cy="65" rx="4.5" ry="3.5" fill="#2e7d32"/><ellipse cx="60" cy="65" rx="4.5" ry="3.5" fill="#2e7d32"/>
+          <circle cx="42" cy="63.5" r="1.2" fill="rgba(200,255,200,0.35)"/><circle cx="62" cy="63.5" r="1.2" fill="rgba(200,255,200,0.35)"/>
+          <path d="M47,76 Q50,81 53,76" fill="none" stroke="#7a6040" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M40,90 Q50,89 60,90" fill="none" stroke="#6a4820" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="50" cy="94" rx="16" ry="6" fill="#2a2018" opacity="0.3"/>
+          <path d="M30,98 Q50,110 70,98 L76,120 Q50,132 24,120 Z" fill="#d4d0c0"/>
+          <path d="M32,105 Q50,114 68,105" fill="none" stroke="#8b6914" stroke-width="0.8" opacity="0.6"/>
+          <text x="50" y="132" text-anchor="middle" fill="#2980b9" font-size="6.5" font-family="serif" letter-spacing="1.5" font-weight="bold">МОНАХ</text>
+        </svg>
+        <div class="cover-char-name" style="color:#2980b9">Зент</div>
+        <div class="cover-char-class">Человек · Монах</div>
+        <div style="color:rgba(41,128,185,0.5);font-family:'Crimson Text',serif;font-style:italic;font-size:9px;margin-top:4px;max-width:80px">2200 ккал/день</div>
+      </div>
+    </div>
+
+    <div class="cover-divider"></div>
+    <div class="cover-footer">BYUT &amp; ZENT TRACKER · SILVER FANG · v1.0</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 1 · ВЫБОР ПЕРСОНАЖА
+══════════════════════════════════ -->
+<div class="page">
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">21:40</span>
+      <div class="status-icons">
+        <svg width="13" height="9" viewBox="0 0 16 11" fill="none"><rect x="0" y="4" width="3" height="7" rx="0.5" fill="#9a8060"/><rect x="4.5" y="2.5" width="3" height="8.5" rx="0.5" fill="#9a8060"/><rect x="9" y="0" width="3" height="11" rx="0.5" fill="#9a8060"/><rect x="13.5" y="0" width="2.5" height="11" rx="0.5" fill="#e8d5b0"/></svg>
+        <svg width="21" height="10" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#9a8060"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#e8d5b0"/><path d="M22.5 4v4a2 2 0 0 0 0-4z" fill="#9a8060"/></svg>
+      </div>
+    </div>
+    <div class="screen-content" style="padding:0">
+      <!-- Header -->
+      <div style="text-align:center;padding:18px 16px 10px">
+        <div style="color:rgba(160,128,32,0.7);font-family:'Cinzel',serif;font-size:7px;letter-spacing:3.5px;margin-bottom:5px">ГИЛЬДИЯ ИСКАТЕЛЕЙ ПРИКЛЮЧЕНИЙ</div>
+        <div style="color:#f0c040;font-family:'Cinzel',serif;font-size:18px;letter-spacing:2px;text-shadow:0 0 15px rgba(240,192,64,0.3)">Серебряный Клык</div>
+        <div class="ornament" style="margin:8px 0">
+          <div class="orn-line l"></div>
+          <svg width="14" height="8" viewBox="0 0 18 10"><polygon points="9,0 12,4.5 18,5 12,5.5 9,10 6,5.5 0,5 6,4.5" fill="#a08020"/></svg>
+          <div class="orn-line r"></div>
+        </div>
+        <div style="color:var(--muted);font-family:'Crimson Text',serif;font-style:italic;font-size:11px">Выбери своего наставника</div>
+      </div>
+      <!-- Cards -->
+      <div style="display:flex;gap:8px;padding:0 10px;flex:1">
+        <!-- Byut card -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;background:rgba(192,57,43,0.12);border:2px solid #c0392b;border-radius:8px;padding:12px 7px 10px;position:relative;overflow:hidden">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(192,57,43,0.1),transparent 70%);pointer-events:none"></div>
+          <svg width="74" height="100" viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="bFace" cx="45%" cy="38%" r="60%"><stop offset="0%" stop-color="#c0392b"/><stop offset="100%" stop-color="#7a1515"/></radialGradient></defs>
+            <rect width="100" height="135" rx="6" fill="#1a0404"/>
+            <ellipse cx="50" cy="52" rx="34" ry="40" fill="#c8bfa0" opacity="0.4"/>
+            <path d="M18,52 Q10,80 16,105 Q24,100 26,78" fill="#ddd0b0"/><path d="M82,52 Q90,80 84,105 Q76,100 74,78" fill="#ccc0a0" opacity="0.8"/>
+            <path d="M34,44 Q24,24 32,10 Q40,24 38,42" fill="#8B1010" stroke="#5a0a0a" stroke-width="0.8"/>
+            <path d="M66,44 Q76,24 68,10 Q60,24 62,42" fill="#8B1010" stroke="#5a0a0a" stroke-width="0.8"/>
+            <ellipse cx="50" cy="65" rx="28" ry="33" fill="url(#bFace)"/>
+            <path d="M22,48 Q16,64 18,82" fill="none" stroke="#e8dfc0" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M78,48 Q84,64 82,82" fill="none" stroke="#d8cfb0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <path d="M34,54 Q41,50 47,54" fill="none" stroke="#4a0808" stroke-width="2" stroke-linecap="round"/>
+            <path d="M53,54 Q59,50 66,54" fill="none" stroke="#4a0808" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="41" cy="62" rx="7" ry="5.5" fill="#120404"/><ellipse cx="59" cy="62" rx="7" ry="5.5" fill="#120404"/>
+            <ellipse cx="41" cy="62" rx="4" ry="4" fill="#e74c3c"/><ellipse cx="59" cy="62" rx="4" ry="4" fill="#e74c3c"/>
+            <circle cx="43" cy="60" r="1.2" fill="rgba(255,200,200,0.5)"/><circle cx="61" cy="60" r="1.2" fill="rgba(255,200,200,0.5)"/>
+            <path d="M48,74 Q50,78 52,74" fill="none" stroke="#7a1818" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M40,84 Q50,93 62,86" fill="none" stroke="#5a0f0f" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="21.5" cy="70" r="4" fill="#f0c040" stroke="#a08020" stroke-width="0.8"/>
+            <path d="M26,96 Q38,105 50,103 Q62,105 74,96 L80,120 Q50,132 20,120 Z" fill="#120508"/>
+            <text x="50" y="132" text-anchor="middle" fill="#8b2020" font-size="6.5" font-family="serif" letter-spacing="1.5" font-weight="bold">РАЗБОЙНИК</text>
+          </svg>
+          <div style="margin-top:7px;text-align:center">
+            <div style="color:#c0392b;font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px">Бьют</div>
+            <div style="color:var(--dim);font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px;margin:2px 0 5px">Демонит · Разбойник</div>
+            <div class="ornament" style="margin-bottom:5px"><div class="orn-line l"></div><svg width="10" height="6" viewBox="0 0 18 10"><polygon points="9,0 12,4.5 18,5 12,5.5 9,10 6,5.5 0,5 6,4.5" fill="#a08020" opacity="0.7"/></svg><div class="orn-line r"></div></div>
+            <div style="color:var(--muted);font-family:'Crimson Text',serif;font-style:italic;font-size:10px;line-height:1.5">Ушла из прошлого. Не терпит слабость.</div>
+            <div style="margin-top:6px;color:#c0392b;font-family:'Cinzel',serif;font-size:7px;letter-spacing:0.5px">1600 ккал/день</div>
+          </div>
+          <div style="margin-top:7px;color:#c0392b;font-size:9px;font-family:'Cinzel',serif;letter-spacing:1px">▲ ВЫБРАНО</div>
+        </div>
+        <!-- Zent card -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;background:var(--surface);border:2px solid rgba(139,105,20,0.4);border-radius:8px;padding:12px 7px 10px">
+          <svg width="74" height="100" viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="zFace" cx="45%" cy="38%" r="60%"><stop offset="0%" stop-color="#c8a07a"/><stop offset="100%" stop-color="#8a6840"/></radialGradient></defs>
+            <rect width="100" height="135" rx="6" fill="#081828"/>
+            <ellipse cx="50" cy="44" rx="26" ry="27" fill="#252020"/>
+            <path d="M28,36 Q26,52 28,66" fill="none" stroke="#aaa090" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <path d="M68,36 Q70,52 68,66" fill="none" stroke="#aaa090" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+            <ellipse cx="50" cy="68" rx="23" ry="29" fill="url(#zFace)"/>
+            <path d="M33,58 Q40,55 47,58" fill="none" stroke="#3a3020" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M53,58 Q60,55 67,58" fill="none" stroke="#3a3020" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="40" cy="65" rx="7" ry="5" fill="#0f1a0a"/><ellipse cx="60" cy="65" rx="7" ry="5" fill="#0f1a0a"/>
+            <ellipse cx="40" cy="65" rx="4.5" ry="3.5" fill="#2e7d32"/><ellipse cx="60" cy="65" rx="4.5" ry="3.5" fill="#2e7d32"/>
+            <circle cx="42" cy="63.5" r="1.2" fill="rgba(200,255,200,0.35)"/><circle cx="62" cy="63.5" r="1.2" fill="rgba(200,255,200,0.35)"/>
+            <path d="M47,76 Q50,81 53,76" fill="none" stroke="#7a6040" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M40,90 Q50,89 60,90" fill="none" stroke="#6a4820" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M30,98 Q50,110 70,98 L76,120 Q50,132 24,120 Z" fill="#d4d0c0"/>
+            <text x="50" y="132" text-anchor="middle" fill="#2980b9" font-size="6.5" font-family="serif" letter-spacing="1.5" font-weight="bold">МОНАХ</text>
+          </svg>
+          <div style="margin-top:7px;text-align:center">
+            <div style="color:#f0c040;font-family:'Cinzel',serif;font-size:13px;letter-spacing:1px">Зент</div>
+            <div style="color:var(--dim);font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px;margin:2px 0 5px">Человек · Монах</div>
+            <div class="ornament" style="margin-bottom:5px"><div class="orn-line l"></div><svg width="10" height="6" viewBox="0 0 18 10"><polygon points="9,0 12,4.5 18,5 12,5.5 9,10 6,5.5 0,5 6,4.5" fill="#a08020" opacity="0.7"/></svg><div class="orn-line r"></div></div>
+            <div style="color:var(--muted);font-family:'Crimson Text',serif;font-style:italic;font-size:10px;line-height:1.5">Потерял двадцать лет. Вернулся.</div>
+            <div style="margin-top:6px;color:#2980b9;font-family:'Cinzel',serif;font-size:7px;letter-spacing:0.5px">2200 ккал/день</div>
+          </div>
+        </div>
+      </div>
+      <!-- CTA -->
+      <div style="padding:10px 10px 14px">
+        <div style="width:100%;padding:11px;border-radius:5px;border:1px solid var(--gold);background:rgba(160,128,32,0.1);color:var(--gold);font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-align:center;box-shadow:0 0 12px rgba(240,192,64,0.2)">⚔️  ПРИНЯТЬ КОНТРАКТ</div>
+      </div>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+  <div class="page-label">
+    <span class="pl-num">01</span>
+    <span class="pl-name">ВЫБОР<br>ПЕРСОНАЖА</span>
+    <span class="pl-desc">Два наставника с разными<br>характерами, программами<br>и историями.</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 2 · ГЛАВНЫЙ ЭКРАН
+══════════════════════════════════ -->
+<div class="page">
+  <div class="phone">
+    <div class="status-bar"><span class="status-time">21:40</span><div class="status-icons"><svg width="13" height="9" viewBox="0 0 16 11" fill="none"><rect x="0" y="4" width="3" height="7" rx="0.5" fill="#9a8060"/><rect x="4.5" y="2.5" width="3" height="8.5" rx="0.5" fill="#9a8060"/><rect x="9" y="0" width="3" height="11" rx="0.5" fill="#9a8060"/><rect x="13.5" y="0" width="2.5" height="11" rx="0.5" fill="#e8d5b0"/></svg><svg width="21" height="10" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#9a8060"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#e8d5b0"/><path d="M22.5 4v4a2 2 0 0 0 0-4z" fill="#9a8060"/></svg></div></div>
+    <div class="screen-content">
+      <div class="scroll" style="padding-top:11px">
+        <!-- Char header -->
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+          <svg width="38" height="51" viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+            <rect width="100" height="135" rx="6" fill="#1a0404"/>
+            <path d="M34,44 Q24,24 32,10 Q40,24 38,42" fill="#8B1010"/><path d="M66,44 Q76,24 68,10 Q60,24 62,42" fill="#8B1010"/>
+            <ellipse cx="50" cy="65" rx="28" ry="33" fill="#c0392b"/>
+            <path d="M22,48 Q16,64 18,82" fill="none" stroke="#e8dfc0" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M78,48 Q84,64 82,82" fill="none" stroke="#d8cfb0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="41" cy="62" rx="4" ry="4" fill="#e74c3c"/><ellipse cx="59" cy="62" rx="4" ry="4" fill="#e74c3c"/>
+            <path d="M40,84 Q50,93 62,86" fill="none" stroke="#5a0f0f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M26,96 Q38,105 50,103 Q62,105 74,96 L80,120 Q50,132 20,120 Z" fill="#120508"/>
+          </svg>
+          <div style="flex:1">
+            <div style="color:#c0392b;font-family:'Cinzel',serif;font-size:8px;letter-spacing:1px;margin-bottom:3px">Бьют · Ур.2 🪶 Новобранец</div>
+            <div style="color:var(--text);font-family:'Crimson Text',serif;font-style:italic;font-size:11px;line-height:1.4">«Боль — это информация. Слабость — это выбор.»</div>
+          </div>
+        </div>
+        <!-- Streak + xp -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="streak-badge"><span style="font-size:10px">🔥</span><span class="streak-num">3</span><span class="streak-text">дней подряд</span></div>
+          <div style="width:110px">
+            <div style="height:6px;background:#1a1208;border:1px solid rgba(139,105,20,0.4);border-radius:2px;overflow:hidden"><div style="height:100%;width:35%;background:linear-gradient(90deg,rgba(192,57,43,0.6),#c0392b)"></div></div>
+          </div>
+        </div>
+        <!-- Quest card -->
+        <div class="card">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="border-left:2px solid #c0392b;padding-left:0"><!-- accent line via border color --></div>
+          <div style="color:var(--goldDim);font-family:'Cinzel',serif;font-size:7px;letter-spacing:2.5px;margin-bottom:8px">ЗАДАНИЕ ДНЯ · ПОНЕДЕЛЬНИК</div>
+          <!-- Workout section -->
+          <div style="color:#c0392b;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;margin-bottom:6px">⚔️ Рейд на рассвете <span style="float:right;color:var(--muted);font-size:9px">2/5</span></div>
+          <div class="rune-row"><div class="rune-box done"><div class="rune-check"></div></div><div><div class="rune-text done">Прыжки на месте</div><div class="rune-sub">3 × 30 сек</div></div><div class="rune-xp" style="color:var(--success)">+15</div></div>
+          <div class="rune-row"><div class="rune-box done"><div class="rune-check"></div></div><div><div class="rune-text done">Приседания</div><div class="rune-sub">3 × 15</div></div><div class="rune-xp" style="color:var(--success)">+15</div></div>
+          <div class="rune-row"><div class="rune-box"></div><div><div class="rune-text">Выпады поочерёдно</div><div class="rune-sub">3 × 10 × 2</div></div><div class="rune-xp">+15</div></div>
+          <div class="rune-row"><div class="rune-box"></div><div><div class="rune-text">Ягодичный мост</div><div class="rune-sub">3 × 20</div></div><div class="rune-xp">+15</div></div>
+          <div class="rune-row"><div class="rune-box"></div><div><div class="rune-text">Планка</div><div class="rune-sub">3 × 20 сек</div></div><div class="rune-xp">+15</div></div>
+          <div class="ornament"><div class="orn-line l"></div><svg width="12" height="7" viewBox="0 0 18 10"><polygon points="9,0 12,4.5 18,5 12,5.5 9,10 6,5.5 0,5 6,4.5" fill="#a08020" opacity="0.7"/></svg><div class="orn-line r"></div></div>
+          <div style="color:#c0392b;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;margin-bottom:6px">🍽️ Рацион <span style="float:right;color:var(--muted);font-size:9px">1/4</span></div>
+          <div class="rune-row"><div class="rune-box done"><div class="rune-check"></div></div><div><div class="rune-text done">Рассветная каша разбойника</div><div class="rune-sub">08:00 · 380 ккал</div></div><div class="rune-xp" style="color:var(--success)">+8</div></div>
+          <div class="rune-row"><div class="rune-box"></div><div><div class="rune-text">Похлёбка Серебряного Клыка</div><div class="rune-sub">13:00 · 320 ккал</div></div><div class="rune-xp">+8</div></div>
+          <div class="rune-row"><div class="rune-box"></div><div><div class="rune-text">Паёк разведчика</div><div class="rune-sub">16:00 · 200 ккал</div></div><div class="rune-xp">+8</div></div>
+          <div class="rune-row"><div class="rune-box"></div><div><div class="rune-text">Вечерний трофей</div><div class="rune-sub">19:30 · 420 ккал</div></div><div class="rune-xp">+8</div></div>
+        </div>
+        <!-- XP bar -->
+        <div class="xp-wrap">
+          <div class="xp-labels"><span class="xp-key">ОПЫТ</span><span class="xp-val">180 / 240</span></div>
+          <div class="xp-track"><div class="xp-fill" style="width:75%;background:linear-gradient(90deg,rgba(192,57,43,0.6),rgba(192,57,43,0.9),#c0392b)"></div><div class="xp-tick" style="left:25%"></div><div class="xp-tick" style="left:50%"></div><div class="xp-tick" style="left:75%"></div></div>
+        </div>
+      </div>
+      <!-- Bottom nav -->
+      <div class="bottom-nav">
+        <div class="nav-tab"><span class="nav-icon">📜</span><span class="nav-label" style="color:#c0392b">Квест</span><div class="nav-dot" style="background:#c0392b;box-shadow:0 0 4px #c0392b"></div></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">⚔️</span><span class="nav-label" style="color:var(--dim)">Тренировка</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🍽️</span><span class="nav-label" style="color:var(--dim)">Рацион</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🗺️</span><span class="nav-label" style="color:var(--dim)">Задания</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🛡️</span><span class="nav-label" style="color:var(--dim)">Профиль</span></div>
+      </div>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+  <div class="page-label">
+    <span class="pl-num">02</span>
+    <span class="pl-name">ГЛАВНЫЙ<br>ЭКРАН</span>
+    <span class="pl-desc">Задание дня: упражнения<br>и рацион одним списком.<br>Каждое действие = +XP.</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 3 · ТРЕНИРОВКА
+══════════════════════════════════ -->
+<div class="page">
+  <div class="phone">
+    <div class="status-bar"><span class="status-time">21:40</span><div class="status-icons"><svg width="13" height="9" viewBox="0 0 16 11" fill="none"><rect x="0" y="4" width="3" height="7" rx="0.5" fill="#9a8060"/><rect x="13.5" y="0" width="2.5" height="11" rx="0.5" fill="#e8d5b0"/></svg><svg width="21" height="10" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#9a8060"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#e8d5b0"/></svg></div></div>
+    <div class="screen-content">
+      <div class="scroll" style="padding-top:11px">
+        <div style="margin-bottom:9px">
+          <div class="sec-label">ПРОГРАММА ТРЕНИРОВОК</div>
+          <div class="sec-title">Рейд на рассвете</div>
+          <div style="color:#c0392b;font-family:'Cinzel',serif;font-size:8px;letter-spacing:1px;margin-top:2px">Понедельник · Кардио + ноги</div>
+        </div>
+        <!-- Week strip -->
+        <div class="week-strip">
+          <div class="week-day active"><span class="wd-label active">Пн</span><span class="wd-dot">◉</span></div>
+          <div class="week-day"><span class="wd-label">Вт</span><span class="wd-dot" style="font-size:7px">○</span></div>
+          <div class="week-day rest-d"><span class="wd-label">Ср</span><span class="wd-dot">🌙</span></div>
+          <div class="week-day"><span class="wd-label">Чт</span><span class="wd-dot" style="font-size:7px">○</span></div>
+          <div class="week-day"><span class="wd-label">Пт</span><span class="wd-dot" style="font-size:7px">○</span></div>
+          <div class="week-day rest-d"><span class="wd-label">Сб</span><span class="wd-dot">🌙</span></div>
+          <div class="week-day rest-d"><span class="wd-label">Вс</span><span class="wd-dot">🌙</span></div>
+        </div>
+        <!-- Progress -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="color:var(--muted);font-family:'Crimson Text',serif;font-size:11px">2 из 5 выполнено</span>
+          <span style="color:var(--gold);font-family:'Cinzel',serif;font-size:9px">+30 XP</span>
+        </div>
+        <div style="height:3px;background:#1a1208;border:1px solid rgba(139,105,20,0.3);border-radius:2px;overflow:hidden;margin-bottom:9px">
+          <div style="height:100%;width:40%;background:linear-gradient(90deg,rgba(192,57,43,0.7),#c0392b)"></div>
+        </div>
+        <!-- Exercises -->
+        <div class="ex-card" style="border-left:2px solid var(--success)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span class="ex-num">01 </span><span class="ex-name" style="color:var(--muted);text-decoration:line-through">Прыжки на месте</span></div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid var(--success);background:rgba(39,174,96,0.15);display:flex;align-items:center;justify-content:center;color:var(--success);font-size:14px">✓</div>
+          </div>
+          <div class="ex-sets" style="color:var(--success)">3 подх. · 30 сек</div>
+        </div>
+        <div class="ex-card" style="border-left:2px solid var(--success)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span class="ex-num">02 </span><span class="ex-name" style="color:var(--muted);text-decoration:line-through">Приседания</span></div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid var(--success);background:rgba(39,174,96,0.15);display:flex;align-items:center;justify-content:center;color:var(--success);font-size:14px">✓</div>
+          </div>
+          <div class="ex-sets" style="color:var(--success)">3 подх. · 15</div>
+        </div>
+        <div class="ex-card" style="border-left:2px solid #c0392b">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span class="ex-num">03 </span><span class="ex-name">Выпады поочерёдно</span></div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid #c0392b;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:16px">○</div>
+          </div>
+          <div class="ex-sets" style="color:#c0392b">3 подх. · 10 × 2</div>
+          <div class="ex-desc">Шаг вперёд, опустить колено до пола</div>
+        </div>
+        <div class="ex-card" style="border-left:2px solid #c0392b">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span class="ex-num">04 </span><span class="ex-name">Ягодичный мост</span></div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid #c0392b;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:16px">○</div>
+          </div>
+          <div class="ex-sets" style="color:#c0392b">3 подх. · 20</div>
+          <div class="ex-desc">Лёжа на спине, поднять таз как можно выше</div>
+        </div>
+        <div class="ex-card" style="border-left:2px solid #c0392b">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><span class="ex-num">05 </span><span class="ex-name">Планка</span></div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid #c0392b;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:16px">○</div>
+          </div>
+          <div class="ex-sets" style="color:#c0392b">3 подх. · 20 сек</div>
+          <div class="ex-desc">Тело прямое, не опускать бёдра вниз</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">📜</span><span class="nav-label" style="color:var(--dim)">Квест</span></div>
+        <div class="nav-tab"><span class="nav-icon" style="filter:drop-shadow(0 0 5px #c0392b)">⚔️</span><span class="nav-label" style="color:#c0392b">Тренировка</span><div class="nav-dot" style="background:#c0392b"></div></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🍽️</span><span class="nav-label" style="color:var(--dim)">Рацион</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🗺️</span><span class="nav-label" style="color:var(--dim)">Задания</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🛡️</span><span class="nav-label" style="color:var(--dim)">Профиль</span></div>
+      </div>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+  <div class="page-label">
+    <span class="pl-num">03</span>
+    <span class="pl-name">ТРЕНИРОВКА</span>
+    <span class="pl-desc">7-дневная неделя с<br>полосой дней. Дни отдыха<br>отмечены 🌙.</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 4 · РАЦИОН
+══════════════════════════════════ -->
+<div class="page">
+  <div class="phone">
+    <div class="status-bar"><span class="status-time">21:40</span><div class="status-icons"><svg width="13" height="9" viewBox="0 0 16 11" fill="none"><rect x="0" y="4" width="3" height="7" rx="0.5" fill="#9a8060"/><rect x="13.5" y="0" width="2.5" height="11" rx="0.5" fill="#e8d5b0"/></svg><svg width="21" height="10" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#9a8060"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#e8d5b0"/></svg></div></div>
+    <div class="screen-content">
+      <div class="scroll" style="padding-top:11px">
+        <div style="margin-bottom:10px">
+          <div class="sec-label">РАЦИОН ДНЯ</div>
+          <div class="sec-title">1600 ккал в день</div>
+        </div>
+        <!-- Summary card -->
+        <div class="card" style="margin-bottom:10px;padding:10px 11px">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+            <span style="color:var(--muted);font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px">КАЛОРИИ</span>
+            <span style="color:var(--gold);font-family:'Cinzel',serif;font-size:11px">700 / 1600</span>
+          </div>
+          <div class="kcal-bar"><div style="height:100%;width:44%;background:linear-gradient(90deg,rgba(192,57,43,0.6),#c0392b)"></div></div>
+          <div class="macro-row">
+            <div class="macro-box" style="background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.25)">
+              <div class="macro-val" style="color:#c0392b">40</div><div class="macro-lbl">Б г</div></div>
+            <div class="macro-box" style="background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.25)">
+              <div class="macro-val" style="color:var(--streak)">12</div><div class="macro-lbl">Ж г</div></div>
+            <div class="macro-box" style="background:rgba(39,174,96,0.1);border:1px solid rgba(39,174,96,0.25)">
+              <div class="macro-val" style="color:var(--success)">87</div><div class="macro-lbl">У г</div></div>
+          </div>
+        </div>
+        <!-- Meals -->
+        <div class="card" style="border-left:3px solid var(--success)">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <div style="flex:1">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
+                <span style="color:#c0392b;font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px">ЗАВТРАК</span><span class="meal-time">08:00</span></div>
+              <div class="meal-name" style="color:var(--muted);text-decoration:line-through">Рассветная каша разбойника</div>
+              <div class="meal-real">(овсянка с бананом и мёдом)</div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <span class="meal-tag" style="color:var(--streak);background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.25)">380 ккал</span>
+                <span class="meal-tag" style="color:#c0392b;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.25)">Б 12</span>
+                <span class="meal-tag" style="color:var(--success);background:rgba(39,174,96,0.1);border:1px solid rgba(39,174,96,0.25)">У 65</span>
+              </div>
+            </div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid var(--success);background:rgba(39,174,96,0.15);display:flex;align-items:center;justify-content:center;color:var(--success);font-size:14px;flex-shrink:0">✓</div>
+          </div>
+        </div>
+        <div style="height:6px"></div>
+        <div class="card" style="border-left:3px solid #c0392b">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <div style="flex:1">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px">
+                <span style="color:#c0392b;font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px">ОБЕД</span><span class="meal-time">13:00</span></div>
+              <div class="meal-name">Похлёбка Серебряного Клыка</div>
+              <div class="meal-real">(куриный суп с овощами)</div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <span class="meal-tag" style="color:var(--streak);background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.25)">320 ккал</span>
+                <span class="meal-tag" style="color:#c0392b;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.25)">Б 28</span>
+                <span class="meal-tag" style="color:var(--success);background:rgba(39,174,96,0.1);border:1px solid rgba(39,174,96,0.25)">У 38</span>
+              </div>
+            </div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid #c0392b;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:16px;flex-shrink:0">○</div>
+          </div>
+        </div>
+        <div style="height:6px"></div>
+        <div class="card" style="border-left:3px solid #c0392b">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <div style="flex:1">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="color:#c0392b;font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px">ПЕРЕКУС</span><span class="meal-time">16:00</span></div>
+              <div class="meal-name">Паёк разведчика</div>
+              <div class="meal-real">(творог с фруктами)</div>
+              <div style="display:flex;gap:4px"><span class="meal-tag" style="color:var(--streak);background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.25)">200 ккал</span><span class="meal-tag" style="color:#c0392b;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.25)">Б 18</span></div>
+            </div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid #c0392b;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:16px;flex-shrink:0">○</div>
+          </div>
+        </div>
+        <div style="height:6px"></div>
+        <div class="card" style="border-left:3px solid #c0392b">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <div style="flex:1">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="color:#c0392b;font-family:'Cinzel',serif;font-size:7px;letter-spacing:2px">УЖИН</span><span class="meal-time">19:30</span></div>
+              <div class="meal-name">Вечерний трофей</div>
+              <div class="meal-real">(гречка с куриной котлетой)</div>
+              <div style="display:flex;gap:4px"><span class="meal-tag" style="color:var(--streak);background:rgba(230,126,34,0.1);border:1px solid rgba(230,126,34,0.25)">420 ккал</span><span class="meal-tag" style="color:#c0392b;background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.25)">Б 38</span></div>
+            </div>
+            <div style="width:28px;height:28px;border-radius:3px;border:1.5px solid #c0392b;display:flex;align-items:center;justify-content:center;color:#c0392b;font-size:16px;flex-shrink:0">○</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">📜</span><span class="nav-label" style="color:var(--dim)">Квест</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">⚔️</span><span class="nav-label" style="color:var(--dim)">Тренировка</span></div>
+        <div class="nav-tab"><span class="nav-icon" style="filter:drop-shadow(0 0 5px #c0392b)">🍽️</span><span class="nav-label" style="color:#c0392b">Рацион</span><div class="nav-dot" style="background:#c0392b"></div></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🗺️</span><span class="nav-label" style="color:var(--dim)">Задания</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon">🛡️</span><span class="nav-label" style="color:var(--dim)">Профиль</span></div>
+      </div>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+  <div class="page-label">
+    <span class="pl-num">04</span>
+    <span class="pl-name">РАЦИОН</span>
+    <span class="pl-desc">DnD-названия блюд,<br>КБЖУ, ингредиенты.<br>Сброс каждый день.</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     PAGE 5 · КВЕСТЫ + ПРОФИЛЬ
+══════════════════════════════════ -->
+<div class="page" style="gap:16px;align-items:flex-start;padding-top:18mm">
+  <!-- Quests phone (smaller) -->
+  <div class="phone" style="width:248px;height:560px;border-radius:28px">
+    <div class="status-bar" style="height:30px"><span class="status-time" style="font-size:9px">21:40</span></div>
+    <div class="screen-content">
+      <div class="scroll" style="padding-top:9px">
+        <div style="margin-bottom:8px">
+          <div class="sec-label">ЗАДАНИЯ ГИЛЬДИИ</div>
+          <div class="sec-title" style="font-size:13px">Доска квестов</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <div style="padding:4px 10px;border-radius:3px;border:1px solid #c0392b;background:rgba(192,57,43,0.14);color:#c0392b;font-family:'Cinzel',serif;font-size:8px">Активные (5)</div>
+          <div style="padding:4px 10px;border-radius:3px;border:1px solid rgba(139,105,20,0.4);color:var(--muted);font-family:'Cinzel',serif;font-size:8px">Выполнено (2)</div>
+        </div>
+        <!-- Quest cards -->
+        <div class="card" style="padding:9px 10px;margin-bottom:7px">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div><div class="q-name" style="font-size:11px">Семь клинков</div><div class="q-desc">7 тренировок подряд</div></div>
+            <div style="text-align:right"><div style="color:var(--gold);font-family:'Cinzel',serif;font-size:10px">+200</div><div style="color:var(--dim);font-size:9px">XP</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="q-bar" style="flex:1"><div style="height:100%;width:43%;background:linear-gradient(90deg,rgba(192,57,43,0.7),#c0392b)"></div></div>
+            <span style="color:var(--muted);font-family:'Cinzel',serif;font-size:8px">3/7</span>
+          </div>
+        </div>
+        <div class="card" style="padding:9px 10px;margin-bottom:7px">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div><div class="q-name" style="font-size:11px">Ветеран гильдии</div><div class="q-desc">10 тренировок суммарно</div></div>
+            <div style="text-align:right"><div style="color:var(--gold);font-family:'Cinzel',serif;font-size:10px">+300</div><div style="color:var(--dim);font-size:9px">XP</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="q-bar" style="flex:1"><div style="height:100%;width:40%;background:linear-gradient(90deg,rgba(192,57,43,0.7),#c0392b)"></div></div>
+            <span style="color:var(--muted);font-family:'Cinzel',serif;font-size:8px">4/10</span>
+          </div>
+        </div>
+        <div class="card" style="padding:9px 10px;margin-bottom:7px">
+          <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div><div class="q-name" style="font-size:11px">Пустая тарелка</div><div class="q-desc">Рацион 5 дней подряд</div></div>
+            <div style="text-align:right"><div style="color:var(--gold);font-family:'Cinzel',serif;font-size:10px">+150</div><div style="color:var(--dim);font-size:9px">XP</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="q-bar" style="flex:1"><div style="height:100%;width:60%;background:linear-gradient(90deg,rgba(192,57,43,0.7),#c0392b)"></div></div>
+            <span style="color:var(--muted);font-family:'Cinzel',serif;font-size:8px">3/5</span>
+          </div>
+        </div>
+        <!-- Completed quest -->
+        <div class="card" style="padding:9px 10px;margin-bottom:7px;opacity:0.8;border:1px solid rgba(160,128,32,0.35)">
+          <div class="corner tl" style="border-color:var(--goldDim)"></div><div class="corner tr" style="border-color:var(--goldDim)"></div><div class="corner bl" style="border-color:var(--goldDim)"></div><div class="corner br" style="border-color:var(--goldDim)"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+            <div><div style="display:flex;align-items:center;gap:5px"><span style="color:var(--gold);font-size:10px">✦</span><div class="q-name" style="font-size:11px;color:var(--gold)">Первая кровь</div></div><div class="q-desc">Первая тренировка</div></div>
+            <div style="text-align:right"><div style="color:var(--gold);font-family:'Cinzel',serif;font-size:10px">+50</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="q-bar" style="flex:1"><div style="height:100%;width:100%;background:linear-gradient(90deg,var(--goldDim),var(--gold))"></div></div>
+            <span style="color:var(--gold);font-family:'Cinzel',serif;font-size:8px">✓</span>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">📜</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">⚔️</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">🍽️</span></div>
+        <div class="nav-tab"><span class="nav-icon" style="font-size:12px;filter:drop-shadow(0 0 4px #c0392b)">🗺️</span><div class="nav-dot" style="background:#c0392b;width:14px"></div></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">🛡️</span></div>
+      </div>
+    </div>
+    <div class="home-ind" style="height:12px"></div>
+  </div>
+
+  <!-- Profile phone (smaller) -->
+  <div class="phone" style="width:248px;height:560px;border-radius:28px">
+    <div class="status-bar" style="height:30px"><span class="status-time" style="font-size:9px">21:40</span></div>
+    <div class="screen-content">
+      <div class="scroll" style="padding-top:9px">
+        <!-- Hero -->
+        <div style="display:flex;flex-direction:column;align-items:center;padding:8px 0 10px;position:relative">
+          <div style="position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(ellipse,rgba(192,57,43,0.22),transparent 70%);top:4px"></div>
+          <svg width="80" height="108" viewBox="0 0 100 135" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="135" rx="6" fill="#1a0404"/>
+            <path d="M34,44 Q24,24 32,10 Q40,24 38,42" fill="#8B1010"/><path d="M66,44 Q76,24 68,10 Q60,24 62,42" fill="#8B1010"/>
+            <ellipse cx="50" cy="65" rx="28" ry="33" fill="#c0392b"/>
+            <path d="M22,48 Q16,64 18,82" fill="none" stroke="#e8dfc0" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M78,48 Q84,64 82,82" fill="none" stroke="#d8cfb0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <path d="M34,54 Q41,50 47,54" fill="none" stroke="#4a0808" stroke-width="2" stroke-linecap="round"/>
+            <path d="M53,54 Q59,50 66,54" fill="none" stroke="#4a0808" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="41" cy="62" rx="4" ry="4" fill="#e74c3c"/><ellipse cx="59" cy="62" rx="4" ry="4" fill="#e74c3c"/>
+            <path d="M40,84 Q50,93 62,86" fill="none" stroke="#5a0f0f" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="21.5" cy="70" r="4" fill="#f0c040"/>
+            <path d="M26,96 Q38,105 50,103 Q62,105 74,96 L80,120 Q50,132 20,120 Z" fill="#120508"/>
+          </svg>
+          <div style="margin-top:5px;text-align:center">
+            <div style="color:var(--gold);font-family:'Cinzel',serif;font-size:16px;letter-spacing:2px">Бьют</div>
+            <div style="color:#c0392b;font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;margin-top:2px">🪶 Новобранец · Уровень 2</div>
+          </div>
+        </div>
+        <div class="ornament" style="margin-bottom:8px"><div class="orn-line l"></div><svg width="12" height="7" viewBox="0 0 18 10"><polygon points="9,0 12,4.5 18,5 12,5.5 9,10 6,5.5 0,5 6,4.5" fill="#a08020" opacity="0.8"/></svg><div class="orn-line r"></div></div>
+        <div class="xp-wrap" style="margin-bottom:10px">
+          <div class="xp-labels"><span class="xp-key">ОПЫТ</span><span class="xp-val">180 / 240</span></div>
+          <div class="xp-track"><div class="xp-fill" style="width:75%;background:linear-gradient(90deg,rgba(192,57,43,0.6),#c0392b)"></div></div>
+        </div>
+        <!-- Stats grid -->
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-icon">⚔️</div><div class="stat-val">4</div><div class="stat-lbl">Тренировок</div></div>
+          <div class="stat-card"><div class="stat-icon">🍽️</div><div class="stat-val">2</div><div class="stat-lbl">Серия питания</div></div>
+          <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-val">3 дн.</div><div class="stat-lbl">Текущая серия</div></div>
+          <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-val">7 дн.</div><div class="stat-lbl">Рекорд серии</div></div>
+        </div>
+        <!-- Achievements -->
+        <div class="sec-label" style="margin-bottom:6px;margin-top:2px">ДОСТИЖЕНИЯ · 2/9</div>
+        <div class="ach-grid">
+          <div class="ach-cell unlocked"><div class="ach-icon">📜</div><div class="ach-name">Первый контракт</div></div>
+          <div class="ach-cell unlocked"><div class="ach-icon">🗡️</div><div class="ach-name">Лёгкая добыча</div></div>
+          <div class="ach-cell locked"><div class="ach-icon" style="filter:grayscale(1);opacity:0.4">🌑</div><div class="ach-name locked">Тень в переулке</div></div>
+          <div class="ach-cell locked"><div class="ach-icon" style="filter:grayscale(1);opacity:0.4">⚔️</div><div class="ach-name locked">Серебряный клык</div></div>
+          <div class="ach-cell locked"><div class="ach-icon" style="filter:grayscale(1);opacity:0.4">💀</div><div class="ach-name locked">Яд и сталь</div></div>
+          <div class="ach-cell locked"><div class="ach-icon" style="filter:grayscale(1);opacity:0.4">🔓</div><div class="ach-name locked">Отречение</div></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">📜</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">⚔️</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">🍽️</span></div>
+        <div class="nav-tab" style="opacity:0.4"><span class="nav-icon" style="font-size:12px">🗺️</span></div>
+        <div class="nav-tab"><span class="nav-icon" style="font-size:12px;filter:drop-shadow(0 0 4px #c0392b)">🛡️</span><div class="nav-dot" style="background:#c0392b;width:14px"></div></div>
+      </div>
+    </div>
+    <div class="home-ind" style="height:12px"></div>
+  </div>
+
+  <!-- Labels -->
+  <div style="position:absolute;bottom:14mm;left:0;right:0;display:flex;justify-content:center;gap:80px">
+    <div style="text-align:center">
+      <div style="color:rgba(240,192,64,0.5);font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;margin-bottom:3px">05 · ЗАДАНИЯ</div>
+      <div style="color:rgba(154,128,96,0.4);font-family:'Crimson Text',serif;font-style:italic;font-size:10px">Квесты обновляются<br>автоматически</div>
+    </div>
+    <div style="text-align:center">
+      <div style="color:rgba(240,192,64,0.5);font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;margin-bottom:3px">06 · ПРОФИЛЬ</div>
+      <div style="color:rgba(154,128,96,0.4);font-family:'Crimson Text',serif;font-style:italic;font-size:10px">Достижения, ранг,<br>статистика</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.fonts.ready.then(() => {
+    setTimeout(() => window.print(), 500);
+  });
+</script>
+</body>
+</html>

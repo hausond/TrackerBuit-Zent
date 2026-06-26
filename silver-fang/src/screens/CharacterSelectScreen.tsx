@@ -1,14 +1,24 @@
 import React, { useState } from 'react'
 import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, Modal, Dimensions,
-  ImageBackground, StatusBar,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Dimensions,
+  StatusBar,
+  Animated,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { CharacterId, CHARACTERS } from '../data/characters'
 import { CharacterPortrait } from '../components/CharacterPortrait'
+import { OrnamentDivider } from '../components/OrnamentDivider'
+import { StarField } from '../components/StarField'
+import { CharacterQuotePopup } from '../components/CharacterQuotePopup'
 import { Colors } from '../theme/colors'
 import { Typography } from '../theme/typography'
 import { Spacing } from '../theme/spacing'
+import { useFadeIn, useSlideUp } from '../theme/animations'
 
 const { width } = Dimensions.get('window')
 
@@ -17,87 +27,96 @@ interface Props {
 }
 
 export function CharacterSelectScreen({ onSelect }: Props) {
-  const [dialogChar, setDialogChar] = useState<CharacterId | null>(null)
+  const [selectedChar, setSelectedChar] = useState<CharacterId | null>(null)
+  const [popupChar, setPopupChar] = useState<CharacterId | null>(null)
+  const fade = useFadeIn(300)
+  const slide = useSlideUp(20, 400)
 
-  const handleCardPress = (id: CharacterId) => {
-    setDialogChar(id)
+  const handleCardTap = (id: CharacterId) => {
+    setSelectedChar(id)
+    setTimeout(() => setPopupChar(id), 180)
   }
 
   const handleAccept = () => {
-    if (dialogChar) {
-      onSelect(dialogChar)
+    if (selectedChar) {
+      onSelect(selectedChar)
     }
-    setDialogChar(null)
+    setPopupChar(null)
   }
 
-  const char = dialogChar ? CHARACTERS[dialogChar] : null
+  const popupCharacter = popupChar ? CHARACTERS[popupChar] : null
 
   return (
     <View style={styles.root}>
       <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StarField count={28} />
       <SafeAreaView style={styles.safe}>
         <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-          {/* Заголовок */}
-          <View style={styles.titleBlock}>
-            <Text style={styles.guild}>⚔ СЕРЕБРЯНЫЙ КЛЫК ⚔</Text>
+          <Animated.View style={[styles.titleBlock, fade.style, slide.style]}>
+            <Text style={styles.guild}>Гильдия Серебряный Клык</Text>
             <Text style={styles.title}>Выбери своего наставника</Text>
-            <View style={styles.titleDivider} />
-            <Text style={styles.subtitle}>Твой наставник определит твой путь. Выбор — навсегда.</Text>
-          </View>
+            <OrnamentDivider compact />
+            <Text style={styles.subtitle}>
+              Контракт заключается один раз. Выбери того, чьим голосом будет звучать весь твой путь.
+            </Text>
+          </Animated.View>
 
-          {/* Карточки персонажей */}
           <View style={styles.cards}>
             {(['byut', 'zent'] as CharacterId[]).map((id) => {
-              const c = CHARACTERS[id]
+              const item = CHARACTERS[id]
+              const isSelected = selectedChar === id
+
               return (
                 <TouchableOpacity
                   key={id}
-                  style={[styles.charCard, { borderColor: c.accentColor }]}
-                  onPress={() => handleCardPress(id)}
+                  onPress={() => handleCardTap(id)}
                   activeOpacity={0.85}
+                  style={[
+                    styles.charCard,
+                    {
+                      borderColor: isSelected ? item.accentColor : Colors.bronze + '60',
+                      shadowColor: isSelected ? item.accentColor : '#000',
+                      shadowOpacity: isSelected ? 0.5 : 0.35,
+                      shadowRadius: isSelected ? 16 : 8,
+                      backgroundColor: isSelected ? item.accentColor + '14' : 'rgba(45, 31, 14, 0.92)',
+                    },
+                  ]}
                 >
-                  <CharacterPortrait character={id} size={110} style={styles.portrait} />
-                  <View style={[styles.classTag, { backgroundColor: c.accentColor }]}>
-                    <Text style={styles.classText}>{c.className}</Text>
+                  <CharacterPortrait character={id} size={120} showLabel={false} />
+                  <View style={[styles.classTag, { backgroundColor: item.accentColor }]}>
+                    <Text style={styles.classText}>{item.className}</Text>
                   </View>
-                  <Text style={[styles.charName, { color: c.accentColor }]}>{c.name}</Text>
-                  <Text style={styles.charRace}>{c.race}</Text>
-                  <View style={styles.loreDivider} />
-                  <Text style={styles.charLore}>{c.shortLore}</Text>
+                  <Text style={[styles.charName, { color: item.accentColor }]}>{item.name}</Text>
+                  <Text style={styles.charRace}>{item.race}</Text>
+                  <OrnamentDivider compact accentColor={item.accentColor} />
+                  <Text style={styles.charLore} numberOfLines={3}>
+                    {item.shortLore}
+                  </Text>
                 </TouchableOpacity>
               )
             })}
           </View>
 
-          {/* Предупреждение */}
           <View style={styles.warning}>
             <Text style={styles.warningText}>
-              Этот выбор нельзя отменить. Твой наставник будет сопровождать тебя весь путь.
+              Выбор сохраняется в приложении и после первого контракта экран больше не откроется сам по себе.
             </Text>
           </View>
         </ScrollView>
       </SafeAreaView>
 
-      {/* Диалог персонажа */}
-      {char && (
-        <Modal transparent visible={!!dialogChar} onRequestClose={() => setDialogChar(null)}>
-          <View style={styles.dialogOverlay}>
-            <View style={[styles.dialogBox, { borderColor: char.accentColor }]}>
-              <CharacterPortrait character={dialogChar!} size={70} style={styles.dialogPortrait} />
-              <Text style={[styles.dialogName, { color: char.accentColor }]}>{char.name}</Text>
-              <View style={styles.dialogDivider} />
-              <Text style={styles.dialogQuote}>«{char.quotes.greeting}»</Text>
-              <View style={styles.dialogButtons}>
-                <TouchableOpacity style={styles.declineBtn} onPress={() => setDialogChar(null)} activeOpacity={0.7}>
-                  <Text style={styles.declineBtnText}>Назад</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={[styles.acceptBtn, { backgroundColor: char.accentColor }]} onPress={handleAccept} activeOpacity={0.7}>
-                  <Text style={styles.acceptBtnText}>Принять контракт</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
-        </Modal>
+      {popupCharacter && (
+        <CharacterQuotePopup
+          character={popupChar}
+          quote={popupCharacter.quotes.greeting}
+          visible={!!popupChar}
+          onClose={() => {
+            setPopupChar(null)
+            setSelectedChar(null)
+          }}
+          ctaLabel="Принять контракт"
+          onCta={handleAccept}
+        />
       )}
     </View>
   )
@@ -123,164 +142,89 @@ const styles = StyleSheet.create({
   guild: {
     fontFamily: Typography.fontDisplayRegular,
     color: Colors.goldDim,
-    fontSize: Typography.sizeTiny,
+    fontSize: 10,
     letterSpacing: 4,
     marginBottom: Spacing.sm,
+    textTransform: 'uppercase',
   },
   title: {
     fontFamily: Typography.fontDisplay,
     color: Colors.gold,
-    fontSize: Typography.sizeDisplay,
+    fontSize: 26,
+    letterSpacing: 1,
     textAlign: 'center',
-    marginBottom: Spacing.sm,
-  },
-  titleDivider: {
-    height: 1,
-    width: 120,
-    backgroundColor: Colors.borderBronze,
-    marginBottom: Spacing.md,
+    lineHeight: 32,
+    textShadowColor: Colors.gold + '50',
+    textShadowRadius: 14,
+    textShadowOffset: { width: 0, height: 0 },
   },
   subtitle: {
     fontFamily: Typography.fontBodyItalic,
-    color: Colors.textMuted,
-    fontSize: Typography.sizeSmall,
+    color: Colors.text,
+    fontSize: 14,
     textAlign: 'center',
-    maxWidth: 280,
+    maxWidth: 320,
+    lineHeight: 22,
+    marginTop: 4,
   },
   cards: {
-    flexDirection: 'row',
+    flexDirection: width < 380 ? 'column' : 'row',
     justifyContent: 'space-between',
     gap: Spacing.md,
   },
   charCard: {
     flex: 1,
-    backgroundColor: Colors.surface,
     borderWidth: 2,
-    borderRadius: 10,
+    borderRadius: 14,
     padding: Spacing.md,
     alignItems: 'center',
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
     elevation: 6,
   },
-  portrait: {
-    marginBottom: Spacing.sm,
-  },
   classTag: {
-    borderRadius: 4,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: 2,
+    borderRadius: 999,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 4,
+    marginTop: Spacing.sm,
     marginBottom: Spacing.sm,
   },
   classText: {
     fontFamily: Typography.fontDisplayRegular,
     color: '#fff',
-    fontSize: Typography.sizeTiny,
-    letterSpacing: 1,
+    fontSize: 10,
+    letterSpacing: 1.5,
   },
   charName: {
     fontFamily: Typography.fontDisplay,
-    fontSize: Typography.sizeSubtitle,
+    fontSize: 20,
     marginBottom: 2,
   },
   charRace: {
     fontFamily: Typography.fontBodyItalic,
     color: Colors.textMuted,
-    fontSize: Typography.sizeTiny,
-    marginBottom: Spacing.sm,
-  },
-  loreDivider: {
-    height: 1,
-    backgroundColor: Colors.borderBronze,
-    width: '100%',
-    marginBottom: Spacing.sm,
-    opacity: 0.5,
+    fontSize: 12,
   },
   charLore: {
     fontFamily: Typography.fontBody,
     color: Colors.text,
-    fontSize: Typography.sizeTiny,
+    fontSize: 13,
     textAlign: 'center',
-    lineHeight: 16,
+    lineHeight: 18,
+    minHeight: 56,
   },
   warning: {
     marginTop: Spacing.xl,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.borderBronze,
-    borderRadius: 6,
+    borderColor: Colors.bronze + '55',
+    borderRadius: 8,
+    backgroundColor: 'rgba(0,0,0,0.25)',
   },
   warningText: {
     fontFamily: Typography.fontBodyItalic,
-    color: Colors.textMuted,
-    fontSize: Typography.sizeTiny,
-    textAlign: 'center',
-  },
-  // Dialog
-  dialogOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dialogBox: {
-    backgroundColor: Colors.surface,
-    borderWidth: 2,
-    borderRadius: 12,
-    padding: Spacing.xl,
-    alignItems: 'center',
-    width: '85%',
-    maxWidth: 340,
-  },
-  dialogPortrait: {
-    marginBottom: Spacing.md,
-  },
-  dialogName: {
-    fontFamily: Typography.fontDisplay,
-    fontSize: Typography.sizeTitle,
-    marginBottom: Spacing.sm,
-  },
-  dialogDivider: {
-    height: 1,
-    backgroundColor: Colors.borderBronze,
-    width: '80%',
-    marginBottom: Spacing.md,
-  },
-  dialogQuote: {
-    fontFamily: Typography.fontBodyItalic,
     color: Colors.text,
-    fontSize: Typography.sizeBody,
+    fontSize: 13,
     textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: Spacing.xl,
-  },
-  dialogButtons: {
-    flexDirection: 'row',
-    gap: Spacing.md,
-  },
-  declineBtn: {
-    borderWidth: 1,
-    borderColor: Colors.borderBronze,
-    borderRadius: 6,
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-  },
-  declineBtnText: {
-    fontFamily: Typography.fontBodyBold,
-    color: Colors.textMuted,
-    fontSize: Typography.sizeSmall,
-  },
-  acceptBtn: {
-    borderRadius: 6,
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-  },
-  acceptBtnText: {
-    fontFamily: Typography.fontDisplay,
-    color: '#fff',
-    fontSize: Typography.sizeSmall,
-    letterSpacing: 0.5,
+    lineHeight: 20,
   },
 })

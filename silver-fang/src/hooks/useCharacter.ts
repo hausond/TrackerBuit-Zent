@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { storageGet, storageSet, STORAGE_KEYS } from '../store/storage'
 import { CharacterId, CHARACTERS, CharacterData } from '../data/characters'
+import { getTodayLocal } from '../utils/date'
 
 export function useCharacter() {
   const [characterId, setCharacterId] = useState<CharacterId | null>(null)
@@ -15,7 +16,7 @@ export function useCharacter() {
 
   const selectCharacter = async (id: CharacterId) => {
     await storageSet(STORAGE_KEYS.CHARACTER, id)
-    const startDate = new Date().toISOString().split('T')[0]
+    const startDate = getTodayLocal()
     await storageSet(STORAGE_KEYS.START_DATE, startDate)
     setCharacterId(id)
   }

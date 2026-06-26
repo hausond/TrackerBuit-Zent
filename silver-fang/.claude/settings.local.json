@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "PowerShell(npx tsc --noEmit 2>&1)",
+      "PowerShell(npx tsc --noEmit > tsc_output.txt 2>&1; Get-Content tsc_output.txt | Select-Object -First 200)",
+      "Bash(npm install *)",
+      "PowerShell(npm install @react-navigation/material-top-tabs@6.6.6 react-native-pager-view@6.3.0 --save > install.log 2>&1; Get-Content install.log | Select-Object -Last 40)",
+      "PowerShell(npx tsc --noEmit > tsc_output.txt 2>&1; if \\(\\(Get-Content tsc_output.txt -Raw\\).Length -eq 0\\) { Write-Output \"OK\" } else { Get-Content tsc_output.txt | Select-Object -First 100 })",
+      "PowerShell(npx tsc --noEmit > tsc_output.txt 2>&1; if \\(\\(Get-Content tsc_output.txt -Raw\\).Length -eq 0\\) { Write-Output \"OK\" } else { Get-Content tsc_output.txt | Select-Object -First 80 })",
+      "PowerShell(npx tsc --noEmit; if \\($LASTEXITCODE -eq 0\\) { \"tsc OK\" } else { \"tsc FAILED $LASTEXITCODE\" })"
+    ]
+  }
+}

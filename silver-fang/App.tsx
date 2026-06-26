@@ -10,7 +10,7 @@ import {
 } from '@expo-google-fonts/cinzel'
 import {
   CrimsonText_400Regular,
-  CrimsonText_400Italic,
+  CrimsonText_400Regular_Italic,
   CrimsonText_600SemiBold,
 } from '@expo-google-fonts/crimson-text'
 import * as SplashScreen from 'expo-splash-screen'
@@ -24,7 +24,7 @@ export default function App() {
     Cinzel_400Regular,
     Cinzel_700Bold,
     CrimsonText_400Regular,
-    CrimsonText_400Italic,
+    CrimsonText_400Regular_Italic,
     CrimsonText_600SemiBold,
   })
 

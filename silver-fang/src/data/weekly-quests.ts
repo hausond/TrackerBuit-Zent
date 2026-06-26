@@ -144,18 +144,19 @@ export const QUEST_POOL: Quest[] = [
 ]
 
 export function getWeeklyQuests(character: CharacterId, weekStart: string): Quest[] {
-  const available = QUEST_POOL.filter((q) => q.character === 'both' || q.character === character)
-  // Детерминированный выбор 3 квестов на основе недели
-  const seed = weekStart.replace(/-/g, '')
-  const hash = parseInt(seed, 10) % 1000
-  const indices: number[] = []
-  for (let i = 0; i < available.length && indices.length < 3; i++) {
-    if ((hash + i * 7) % available.length === i % available.length || indices.length < 3) {
-      if (!indices.includes(i)) indices.push(i)
-    }
+  const commonPool = QUEST_POOL.filter((q) => q.character === 'both')
+  const charPool = QUEST_POOL.filter((q) => q.character === character)
+
+  const seed = parseInt(weekStart.replace(/-/g, ''), 10) || 0
+
+  const firstCommon = commonPool[seed % commonPool.length]
+  let secondIdx = (seed * 7 + 3) % commonPool.length
+  if (commonPool[secondIdx].id === firstCommon.id) {
+    secondIdx = (secondIdx + 1) % commonPool.length
   }
-  // Возвращаем 3 разных квеста
-  const common = available.filter((q) => q.character === 'both').slice(0, 2)
-  const character_specific = available.filter((q) => q.character === character).slice(0, 1)
-  return [...common, ...character_specific]
+  const secondCommon = commonPool[secondIdx]
+
+  const charQuest = charPool[seed % charPool.length]
+
+  return [firstCommon, secondCommon, charQuest]
 }

@@ -3,6 +3,7 @@ export const Colors = {
   surface: '#2d1f0e',
   surfaceLight: '#3d2a14',
   borderBronze: '#8b6914',
+  bronze: '#8b6914',
   gold: '#f0c040',
   goldDim: '#a08020',
   text: '#e8d5b0',
@@ -16,4 +17,9 @@ export const Colors = {
   successDim: '#1e8449',
   xpColor: '#f0c040',
   streakColor: '#e67e22',
+  streak: '#e67e22',
+  danger: '#c0392b',
+  proteinRed: '#c0392b',
+  fatOrange: '#e67e22',
+  carbGreen: '#27ae60',
 }
